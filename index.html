@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura News — a personal blog</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Aura News — stories, essays and small thoughts on life, books, fiction and technology.">
 <style>
   :root{
@@ -59,7 +60,8 @@
     border-bottom:1px solid var(--line);
   }
   .head-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-  .brand{font-family:var(--serif);font-weight:700;font-size:1.4rem;text-decoration:none;letter-spacing:-.01em}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.4rem;text-decoration:none;letter-spacing:-.01em}
+  .brand .logo{width:36px;height:36px;display:block;border-radius:11px;box-shadow:0 4px 12px rgba(181,67,42,.22)}
   .brand .dot{color:var(--accent)}
   nav.main{display:flex;align-items:center;gap:4px}
   nav.main a{text-decoration:none;color:var(--muted);font-size:.95rem;padding:8px 12px;border-radius:999px;transition:color .15s, background .15s}
@@ -126,12 +128,7 @@
   /* about */
   .about{margin:70px 0 0;padding:36px 0 10px;border-top:1px solid var(--line)}
   .about-inner{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
-  .avatar{
-    width:64px;height:64px;border-radius:50%;flex:0 0 auto;
-    display:grid;place-items:center;font-family:var(--serif);font-size:1.8rem;font-weight:700;
-    color:#fff;background:linear-gradient(135deg, hsl(18, 65%, 45%), hsl(45, 65%, 48%));
-    box-shadow:var(--shadow);
-  }
+  .avatar{width:64px;height:64px;border-radius:18px;flex:0 0 auto;display:block;box-shadow:var(--shadow)}
   .about h2{font-family:var(--serif);font-size:1.4rem;margin:0 0 6px}
   .about p{color:var(--muted);margin:0 0 8px;max-width:58ch;font-size:.98rem}
   .about .sig{font-size:.9rem;color:var(--muted)}
@@ -163,6 +160,7 @@
     .head-inner{padding:10px 0}
     nav.main a{padding:7px 9px;font-size:.9rem}
     .brand{font-size:1.25rem}
+    .brand .logo{width:32px;height:32px;border-radius:10px}
     .hero{padding-top:40px}
     .toolbar{flex-direction:column;align-items:stretch}
     .search{width:100%}
@@ -180,7 +178,7 @@
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#/">Aura News<span class="dot">.</span></a>
+    <a class="brand" href="#/"><img class="logo" src="favicon.svg" alt="" width="36" height="36">Aura News<span class="dot">.</span></a>
     <nav class="main">
       <a href="#/" data-nav="top">Home</a>
       <a href="#/" data-nav="posts">Writing</a>
@@ -324,11 +322,11 @@ function homeHTML(){
   '</section>' +
   '<section class="about" id="about">' +
     '<div class="about-inner">' +
-      '<div class="avatar" aria-hidden="true">A</div>' +
+      '<img class="avatar" src="favicon.svg" alt="Aura News logo" width="64" height="64">' +
       '<div>' +
         '<h2>About</h2>' +
-        '<p>Aura News is a quiet corner for morning tea, unfinished books, the sound of the city and the stories we keep to ourselves. No rush here — just writing.</p>' +
-        '<p class="sig">Essays on <b>life</b>, <b>fiction</b> and <b>technology</b> — new posts whenever there is something worth saying.</p>' +
+        '<p>Aura News is an independent blog about the quiet side of modern life: morning tea, unfinished books, small-town dreams, and the tools we live with. No breaking news, no noise — just essays that take their time.</p>' +
+        '<p class="sig">Topics: <b>Life</b> · <b>Fiction</b> · <b>Books</b> · <b>Technology</b></p>' +
         '<p class="sig">Say hello: <a href="mailto:bayejidislam2010@gmail.com">bayejidislam2010@gmail.com</a></p>' +
       '</div>' +
     '</div>' +
