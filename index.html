@@ -152,6 +152,10 @@
   .post-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
   .post-foot .back{margin:0}
   .post-tags span{font-size:.8rem;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:3px 10px}
+  .sponsor-box{margin-top:34px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:center}
+  .sponsor-note{margin:0 0 10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-family:var(--sans)}
+  .sponsor-btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-family:var(--sans);font-size:.95rem;font-weight:600;transition:transform .15s, opacity .15s}
+  .sponsor-btn:hover{transform:translateY(-1px);opacity:.92}
 
   footer.site-foot{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
   footer.site-foot .heart{color:var(--accent)}
@@ -460,6 +464,10 @@ function renderPost(p){
       '</header>' +
       '<div class="banner" style="' + cover(p) + '"><span>' + p.emoji + '</span></div>' +
       '<div class="body">' + paragraphs + '</div>' +
+      '<div class="sponsor-box">' +
+        '<p class="sponsor-note">Sponsored</p>' +
+        '<a class="sponsor-btn" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" target="_blank" rel="nofollow sponsored noopener">See today\'s recommended offer →</a>' +
+      '</div>' +
       '<div class="post-foot">' +
         '<a class="back" href="#/">← Back to all posts</a>' +
         '<div class="post-tags"><span>#' + p.tag + '</span></div>' +
