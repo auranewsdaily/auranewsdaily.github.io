@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fieldnotes — a personal blog</title>
-<meta name="description" content="Small thoughts, collected slowly — a personal blog about life, books, fiction and technology.">
+<title>Aura News — a personal blog</title>
+<meta name="description" content="Aura News — stories, essays and small thoughts on life, books, fiction and technology.">
 <style>
   :root{
     --bg:#f7f2e9;
@@ -180,7 +180,7 @@
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#/">Fieldnotes<span class="dot">.</span></a>
+    <a class="brand" href="#/">Aura News<span class="dot">.</span></a>
     <nav class="main">
       <a href="#/" data-nav="top">Home</a>
       <a href="#/" data-nav="posts">Writing</a>
@@ -192,7 +192,7 @@
 
 <main class="wrap" id="app"></main>
 
-<footer class="wrap site-foot">© 2026 Fieldnotes · Made with love and a little ink <span class="heart">♥</span></footer>
+<footer class="wrap site-foot">© 2026 Aura News · Made with love and a little ink <span class="heart">♥</span></footer>
 
 <script>
 const posts = [
@@ -324,10 +324,10 @@ function homeHTML(){
   '</section>' +
   '<section class="about" id="about">' +
     '<div class="about-inner">' +
-      '<div class="avatar" aria-hidden="true">F</div>' +
+      '<div class="avatar" aria-hidden="true">A</div>' +
       '<div>' +
         '<h2>About</h2>' +
-        '<p>Fieldnotes is a quiet corner for morning tea, unfinished books, the sound of the city and the stories we keep to ourselves. No rush here — just writing.</p>' +
+        '<p>Aura News is a quiet corner for morning tea, unfinished books, the sound of the city and the stories we keep to ourselves. No rush here — just writing.</p>' +
         '<p class="sig">Essays on <b>life</b>, <b>fiction</b> and <b>technology</b> — new posts whenever there is something worth saying.</p>' +
         '<p class="sig">Say hello: <a href="mailto:bayejidislam2010@gmail.com">bayejidislam2010@gmail.com</a></p>' +
       '</div>' +
@@ -373,7 +373,7 @@ function bindHome(){
 }
 
 function renderHome(){
-  document.title = "Fieldnotes — a personal blog";
+  document.title = "Aura News — a personal blog";
   document.body.classList.remove("reading");
   window.scrollTo(0, 0);
   app.innerHTML = homeHTML();
@@ -381,7 +381,7 @@ function renderHome(){
 }
 
 function renderPost(p){
-  document.title = p.title + " — Fieldnotes";
+  document.title = p.title + " — Aura News";
   document.body.classList.add("reading");
   window.scrollTo(0, 0);
 
@@ -457,10 +457,10 @@ function setTheme(t){
   document.documentElement.dataset.theme = t;
   themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
   themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
-  try { localStorage.setItem("fieldnotes-theme", t); } catch (e) {}
+  try { localStorage.setItem("auranews-theme", t); } catch (e) {}
 }
 let savedTheme = "light";
-try { savedTheme = localStorage.getItem("fieldnotes-theme") || "light"; } catch (e) {}
+try { savedTheme = localStorage.getItem("auranews-theme") || "light"; } catch (e) {}
 setTheme(savedTheme);
 themeBtn.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
