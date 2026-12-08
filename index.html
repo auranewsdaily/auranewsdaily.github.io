@@ -159,6 +159,14 @@
   /* ad slot */
   .ad-slot{margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);text-align:center}
   .ad-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .ad{text-align:center;overflow:hidden}
+  .top-ads{padding:14px 0 2px}
+  .ad-leaderboard{display:none}
+  .ad-mobile{display:block}
+  @media (min-width:800px){
+    .ad-leaderboard{display:block}
+    .ad-mobile{display:none}
+  }
 
   @media (max-width:560px){
     .head-inner{padding:10px 0}
@@ -192,7 +200,50 @@
   </div>
 </header>
 
+<div class="wrap top-ads">
+  <div class="ad ad-leaderboard">
+    <p class="ad-label">Advertisement</p>
+    <script>
+      atOptions = {
+        'key' : 'efa5f76a820ff16cf6dc688b88ed4dbb',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/efa5f76a820ff16cf6dc688b88ed4dbb"></script>
+  </div>
+  <div class="ad ad-mobile">
+    <p class="ad-label">Advertisement</p>
+    <script>
+      atOptions = {
+        'key' : '9cacda3f5ee9d0e593eadacb49ff004a',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/9cacda3f5ee9d0e593eadacb49ff004a"></script>
+  </div>
+</div>
+
 <main class="wrap" id="app"></main>
+
+<section class="wrap ad-slot" aria-label="Advertisement">
+  <p class="ad-label">Advertisement</p>
+  <script>
+    atOptions = {
+      'key' : '53b45c9ca09375fa8b8b62ac153312cf',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bicea.org/22/53b45c9ca09375fa8b8b62ac153312cf"></script>
+</section>
 
 <section class="wrap ad-slot" aria-label="Advertisement">
   <p class="ad-label">Advertisement</p>
