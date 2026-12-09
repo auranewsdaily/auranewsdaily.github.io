@@ -338,7 +338,7 @@
   </div>
 </div>
 
-<footer class="wrap site-foot">© 2026 Aura News · Made with love and a little ink <span class="heart">♥</span> · <a href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" rel="nofollow sponsored noopener" target="_blank">Sponsored</a></footer>
+<footer class="wrap site-foot">© 2026 Aura News · Made with love and a little ink <span class="heart">♥</span> · <a id="footSponsor" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" rel="nofollow sponsored noopener" target="_blank">Sponsored</a></footer>
 
 <script>
 const news = [
@@ -613,7 +613,7 @@ function renderPost(p){
       '<div class="body">' + paragraphs + '</div>' +
       '<div class="sponsor-box">' +
         '<p class="sponsor-note">Sponsored</p>' +
-        '<a class="sponsor-btn" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" target="_blank" rel="nofollow sponsored noopener">See today\'s recommended offer →</a>' +
+        '<a class="sponsor-btn" href="' + adLink(Math.floor(Math.random() * adLinks.length)) + '" target="_blank" rel="nofollow sponsored noopener">See today\'s recommended offer →</a>' +
       '</div>' +
       '<div class="post-foot">' +
         '<a class="back" href="#/">← Back to all posts</a>' +
@@ -725,6 +725,12 @@ if (offerOverlay){
     setTimeout(openOffer, 9000);
   }
 }
+
+/* rotate footer sponsored link */
+(function(){
+  const fs = document.getElementById("footSponsor");
+  if (fs) fs.href = adLink(Math.floor(Math.random() * adLinks.length));
+})();
 
 window.addEventListener("hashchange", route);
 route();
