@@ -197,6 +197,7 @@
   /* ad slot */
   .ad-slot{margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);text-align:center}
   .ad-row{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .news-ad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 12px;min-height:70px}
   .ad-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
   .ad{text-align:center;overflow:hidden}
   .top-ads{padding:14px 0 2px}
@@ -276,17 +277,6 @@
   <div class="ad-row">
     <script>
       atOptions = {
-        'key' : '53b45c9ca09375fa8b8b62ac153312cf',
-        'format' : 'iframe',
-        'height' : 250,
-        'width' : 300,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bicea.org/22/53b45c9ca09375fa8b8b62ac153312cf"></script>
-
-    <script>
-      atOptions = {
         'key' : '7257ed6bacacc4f228f1d9f5e369816e',
         'format' : 'iframe',
         'height' : 300,
@@ -306,17 +296,6 @@
       };
     </script>
     <script data-cfasync="false" src="https://bicea.org/22/8f23269ca73392c04f64d99cc6c3bb8a"></script>
-
-    <script>
-      atOptions = {
-        'key' : '0ce5f412eb5081b2217efd8df021ce34',
-        'format' : 'iframe',
-        'height' : 60,
-        'width' : 468,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bicea.org/22/0ce5f412eb5081b2217efd8df021ce34"></script>
   </div>
 </section>
 
@@ -484,6 +463,37 @@ const adLinks = [
 ];
 function adLink(i){ return adLinks[i % adLinks.length]; }
 
+/* in-feed ad units (mounted inside isolated iframes so scripts run safely) */
+const feedAds = [
+  { key: "53b45c9ca09375fa8b8b62ac153312cf", w: 300, h: 250 },
+  { key: "0ce5f412eb5081b2217efd8df021ce34", w: 468, h: 60 }
+];
+
+function adFrame(key, w, h){
+  const frame = document.createElement("iframe");
+  frame.width = w;
+  frame.height = h;
+  frame.title = "Advertisement";
+  frame.setAttribute("scrolling", "no");
+  frame.setAttribute("frameborder", "0");
+  frame.style.cssText = "border:0;display:block;margin:0 auto;max-width:100%";
+  frame.srcdoc =
+    '<!doctype html><html><head><meta charset="utf-8">' +
+    '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>' +
+    '<scr' + 'ipt>atOptions=' + JSON.stringify({ key: key, format: "iframe", height: h, width: w, params: {} }) + ';</scr' + 'ipt>' +
+    '<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/' + key + '"></scr' + 'ipt>' +
+    '</body></html>';
+  return frame;
+}
+
+function mountAds(root){
+  (root || document).querySelectorAll(".ad-mount").forEach(function(box){
+    if (box.dataset.done) return;
+    box.dataset.done = "1";
+    box.appendChild(adFrame(box.dataset.key, +box.dataset.w, +box.dataset.h));
+  });
+}
+
 function newsCard(n, i){
   return '<article class="news-card">' +
     '<a class="news-media" href="' + adLink(i) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Sponsored: open offer">' +
@@ -514,7 +524,15 @@ function homeHTML(){
       '</div>' +
       '<p class="updated-note">Updated: 9 December 2026</p>' +
     '</div>' +
-    '<div class="news-list">' + news.map(function(n,i){ return newsCard(n,i); }).join('') + '</div>' +
+    '<div class="news-list">' + news.map(function(n,i){
+      var card = newsCard(n,i);
+      if ((i + 1) % 2 === 0 && i < news.length - 1){
+        var a = feedAds[(i / 2) % feedAds.length];
+        card += '<div class="news-ad ad-mount" data-key="' + a.key + '" data-w="' + a.w + '" data-h="' + a.h + '">' +
+          '<p class="ad-label">Advertisement</p></div>';
+      }
+      return card;
+    }).join('') + '</div>' +
   '</section>' +
   '<section class="posts" id="posts">' +
     '<div class="section-head">' +
@@ -588,6 +606,7 @@ function renderHome(){
   window.scrollTo(0, 0);
   app.innerHTML = homeHTML();
   bindHome();
+  mountAds(app);
 }
 
 function renderPost(p){
