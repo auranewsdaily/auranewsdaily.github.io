@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura News — International News Daily</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Aura News — daily international news headlines and thoughtful essays on life, books, fiction and technology.">
+<link rel="canonical" href="https://auranewsdaily.github.io/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aura News">
+<meta property="og:title" content="Aura News — International News Daily">
+<meta property="og:description" content="Daily international news headlines and thoughtful essays on life, books, fiction and technology.">
+<meta property="og:url" content="https://auranewsdaily.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aura News — International News Daily">
+<meta name="twitter:description" content="Daily international news headlines and thoughtful essays.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "name": "Aura News",
+  "url": "https://auranewsdaily.github.io/",
+  "description": "Daily international news headlines and thoughtful essays.",
+  "email": "bayejidislam2010@gmail.com"
+}
+</script>
+<style>
+  :root{
+    --bg:#f7f2e9;
+    --surface:#fffdf8;
+    --text:#241f1a;
+    --muted:#7c7164;
+    --line:#e6dccd;
+    --accent:#b5432a;
+    --glow:rgba(181,67,42,.10);
+    --head:rgba(247,242,233,.86);
+    --shadow:0 10px 30px rgba(60,40,20,.08);
+    --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  [data-theme="dark"]{
+    --bg:#171412;
+    --surface:#211d19;
+    --text:#efe7dc;
+    --muted:#a89a8c;
+    --line:#352d25;
+    --accent:#e57a58;
+    --glow:rgba(229,122,88,.08);
+    --head:rgba(23,20,18,.86);
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    background:radial-gradient(900px 420px at 88% -8%, var(--glow), transparent 65%), var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .25s ease, color .25s ease;
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  .wrap{width:min(1080px, 100% - 40px);margin-inline:auto}
+
+  /* reading progress */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:50;opacity:0;transition:opacity .2s}
+  body.reading #progress{opacity:1}
+
+  /* header */
+  .site-head{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    background:var(--head);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.4rem;text-decoration:none;letter-spacing:-.01em}
+  .brand .logo{width:36px;height:36px;display:block;border-radius:11px;box-shadow:0 4px 12px rgba(181,67,42,.22)}
+  .brand .dot{color:var(--accent)}
+  nav.main{display:flex;align-items:center;gap:4px}
+  nav.main a{text-decoration:none;color:var(--muted);font-size:.95rem;padding:8px 12px;border-radius:999px;transition:color .15s, background .15s}
+  nav.main a:hover{color:var(--text);background:var(--surface)}
+  .icon-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--text);
+    width:38px;height:38px;border-radius:999px;cursor:pointer;font-size:1rem;
+    display:grid;place-items:center;margin-left:6px;
+    transition:transform .15s, border-color .15s;
+  }
+  .icon-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+
+  /* hero */
+  .hero{padding:clamp(48px,8vw,88px) 0 28px;max-width:780px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0 0 18px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(2.2rem,6.4vw,3.8rem);
+    line-height:1.18;margin:0 0 18px;font-weight:700;letter-spacing:-.02em;
+  }
+  .hero h1 span{color:var(--accent);font-style:italic;font-weight:600}
+  .lede{color:var(--muted);font-size:1.08rem;max-width:54ch;margin:0}
+
+  /* toolbar */
+  .posts{padding:18px 0 8px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:10px 0 26px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    padding:7px 14px;border-radius:999px;font-size:.9rem;cursor:pointer;
+    font-family:var(--sans);transition:all .15s;
+  }
+  .chip:hover{color:var(--text);border-color:var(--muted)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .search{
+    display:flex;align-items:center;gap:8px;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+    color:var(--muted);min-width:min(250px,100%);
+  }
+  .search input{border:0;background:transparent;color:var(--text);font:inherit;font-size:.95rem;outline:none;width:100%}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .card{
+    display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card[hidden]{display:none}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--muted)}
+  .cover{height:150px;position:relative;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px 18px;overflow:hidden}
+  .cover::before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.28);top:-70px;left:-50px}
+  .cover::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.18);bottom:-30px;right:30%}
+  .cover .emoji{font-size:2.6rem;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12));position:relative;z-index:1}
+  .card-body{padding:18px 20px 20px}
+  .tag{color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+  .card h3{font-family:var(--serif);font-size:1.3rem;line-height:1.35;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+  .card .excerpt{color:var(--muted);font-size:.95rem;line-height:1.65;margin:0 0 14px}
+  .meta{color:var(--muted);font-size:.82rem;display:flex;gap:8px;align-items:center;margin:0}
+  .meta .sep{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+  .empty{text-align:center;color:var(--muted);padding:40px 0}
+
+  /* about */
+  .about{margin:70px 0 0;padding:36px 0 10px;border-top:1px solid var(--line)}
+  .about-inner{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  .avatar{width:64px;height:64px;border-radius:18px;flex:0 0 auto;display:block;box-shadow:var(--shadow)}
+  .about h2{font-family:var(--serif);font-size:1.4rem;margin:0 0 6px}
+  .about p{color:var(--muted);margin:0 0 8px;max-width:58ch;font-size:.98rem}
+  .about .sig{font-size:.9rem;color:var(--muted)}
+  .about .sig b{color:var(--text)}
+  .about .sig a{color:var(--accent);text-underline-offset:3px}
+
+  /* post */
+  .post{width:min(740px,100%);margin:0 auto;padding:44px 0 64px}
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:.92rem;margin-bottom:26px}
+  .back:hover{color:var(--accent)}
+  .post header h1{font-family:var(--serif);font-size:clamp(2rem,5.2vw,2.9rem);line-height:1.2;margin:6px 0 14px;letter-spacing:-.02em}
+  .banner{height:200px;border-radius:20px;margin:28px 0 34px;display:grid;place-items:center;font-size:4rem;position:relative;overflow:hidden}
+  .banner::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.2);left:-90px;top:-140px}
+  .banner span{position:relative;filter:drop-shadow(0 8px 16px rgba(0,0,0,.15))}
+  .post .body{font-family:var(--serif);font-size:1.17rem}
+  .post .body p{margin:0 0 1.35em;line-height:1.85}
+  .post .body blockquote{
+    margin:1.8em 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent);
+    font-size:1.25rem;color:var(--muted);font-style:italic;line-height:1.7;
+  }
+  .news-list{display:grid;gap:16px;margin:18px 0 8px}
+  .news-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+  .news-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap}
+  .news-kicker{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0}
+  .news-time{color:var(--muted);font-size:.8rem;white-space:nowrap}
+  .news-card h3{font-family:var(--serif);font-size:1.18rem;line-height:1.4;margin:0 0 8px}
+  .news-card h3 a{text-decoration:none}
+  .news-card h3 a:hover{color:var(--accent)}
+  .news-card p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.7}
+  .news-source{margin-top:10px;font-size:.8rem;color:var(--muted)}
+  .news-source a{color:var(--accent)}
+  .news-media{display:block;border-radius:10px;overflow:hidden;margin:0 0 14px;aspect-ratio:16/9;background:#ddd5c8}
+  .news-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+  .news-media:hover img{transform:scale(1.02)}
+  .section-head{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:26px 0 16px;flex-wrap:wrap}
+  .section-head h2{font-family:var(--serif);font-size:1.7rem;margin:0}
+  .section-head p{margin:0;color:var(--muted);font-size:.92rem}
+  .updated-note{color:var(--muted);font-size:.86rem;margin:0 0 10px}
+  .post-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
+  .post-foot .back{margin:0}
+  .post-tags span{font-size:.8rem;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:3px 10px}
+  .sponsor-box{margin-top:34px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:center}
+  .sponsor-note{margin:0 0 10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-family:var(--sans)}
+  .sponsor-btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-family:var(--sans);font-size:.95rem;font-weight:600;transition:transform .15s, opacity .15s}
+  .sponsor-btn:hover{transform:translateY(-1px);opacity:.92}
+
+  footer.site-foot{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+  footer.site-foot .heart{color:var(--accent)}
+
+  /* offer popup */
+  .offer-overlay{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
+  .offer-overlay.open{display:flex}
+  .offer-card{position:relative;width:100%;max-width:420px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);animation:offerIn .25s ease}
+  @keyframes offerIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .offer-close{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer;padding:6px;border-radius:8px}
+  .offer-close:hover{color:var(--text)}
+  .offer-tag{margin:0 0 12px;font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .offer-badge{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--accent);color:#fff}
+  .offer-card h2{font-family:var(--serif);font-size:1.5rem;line-height:1.3;margin:0 0 10px}
+  .offer-card p.offer-text{margin:0 0 20px;color:var(--muted);font-size:.96rem;line-height:1.65}
+  .offer-cta{display:block;width:100%;box-sizing:border-box;background:var(--accent);color:#fff;text-decoration:none;padding:13px 20px;border-radius:999px;font-family:var(--sans);font-size:1rem;font-weight:600;transition:transform .15s,opacity .15s}
+  .offer-cta:hover{transform:translateY(-1px);opacity:.92}
+  .offer-skip{margin:14px 0 0;font-family:var(--sans);font-size:.82rem;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;padding:6px}
+  .offer-skip:hover{color:var(--text)}
+
+  /* ad slot */
+  .ad-slot{margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);text-align:center}
+  .ad-row{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .news-ad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 12px;min-height:70px}
+  .ad-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .ad{text-align:center;overflow:hidden}
+  .top-ads{padding:14px 0 2px}
+  .ad-leaderboard{display:none}
+  .ad-mobile{display:block}
+  @media (min-width:800px){
+    .ad-leaderboard{display:block}
+    .ad-mobile{display:none}
+  }
+
+  @media (max-width:560px){
+    .head-inner{padding:10px 0}
+    nav.main a{padding:7px 9px;font-size:.9rem}
+    .brand{font-size:1.25rem}
+    .brand .logo{width:32px;height:32px;border-radius:10px}
+    .hero{padding-top:40px}
+    .toolbar{flex-direction:column;align-items:stretch}
+    .search{width:100%}
+    .post{padding-top:28px}
+    .banner{height:160px;font-size:3rem;margin:22px 0 26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .card,.icon-btn,body{transition:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#/"><img class="logo" src="favicon.svg" alt="" width="36" height="36">Aura News<span class="dot">.</span></a>
+    <nav class="main">
+      <a href="#/" data-nav="top">Home</a>
+      <a href="#/" data-nav="news">News</a>
+      <a href="#/" data-nav="posts">Writing</a>
+      <a href="#/" data-nav="about">About</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap top-ads">
+  <div class="ad ad-leaderboard">
+    <p class="ad-label">Advertisement</p>
+    <script>
+      atOptions = {
+        'key' : 'efa5f76a820ff16cf6dc688b88ed4dbb',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/efa5f76a820ff16cf6dc688b88ed4dbb"></script>
+  </div>
+  <div class="ad ad-mobile">
+    <p class="ad-label">Advertisement</p>
+    <script>
+      atOptions = {
+        'key' : '9cacda3f5ee9d0e593eadacb49ff004a',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/9cacda3f5ee9d0e593eadacb49ff004a"></script>
+  </div>
+</div>
+
+<main class="wrap" id="app"></main>
+
+<section class="wrap ad-slot" aria-label="Advertisement">
+  <p class="ad-label">Advertisement</p>
+  <div class="ad-row">
+    <script>
+      atOptions = {
+        'key' : '7257ed6bacacc4f228f1d9f5e369816e',
+        'format' : 'iframe',
+        'height' : 300,
+        'width' : 160,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/7257ed6bacacc4f228f1d9f5e369816e"></script>
+
+    <script>
+      atOptions = {
+        'key' : '8f23269ca73392c04f64d99cc6c3bb8a',
+        'format' : 'iframe',
+        'height' : 600,
+        'width' : 160,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/8f23269ca73392c04f64d99cc6c3bb8a"></script>
+  </div>
+</section>
+
+<section class="wrap ad-slot" aria-label="Advertisement">
+  <p class="ad-label">Advertisement</p>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/2a7842bb88ea1e5a75e35ac4842b5aa7"></script>
+  <div id="container-2a7842bb88ea1e5a75e35ac4842b5aa7"></div>
+</section>
+
+<div class="offer-overlay" id="offerOverlay" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+  <div class="offer-card">
+    <button class="offer-close" id="offerClose" type="button" aria-label="Close offer">&times;</button>
+    <div class="offer-badge" aria-hidden="true">✦</div>
+    <p class="offer-tag">Sponsored</p>
+    <h2 id="offerTitle">A handpicked offer for you</h2>
+    <p class="offer-text">Take a quick look at today's recommended offer. It opens in a new tab — your reading stays right here.</p>
+    <a class="offer-cta" id="offerCta" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" target="_blank" rel="nofollow sponsored noopener">See today's offer →</a>
+    <p><button class="offer-skip" id="offerSkip" type="button">No thanks, keep reading</button></p>
+  </div>
+</div>
+
+<footer class="wrap site-foot">© 2026 Aura News · Made with love and a little ink <span class="heart">♥</span> · <a id="footSponsor" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" rel="nofollow sponsored noopener" target="_blank">Sponsored</a></footer>
+
+<script>
+const news = [
+  { title: "Saudi Arabia's Kingdom Tower damaged in suspected Houthi attack", region: "Middle East", time: "9 Dec 2026", summary: "A missile strike damaged Riyadh's iconic 302-metre Kingdom Tower, a landmark housing a Four Seasons hotel, offices and luxury apartments, in what officials described as a suspected Houthi attack.", source: "CNN", url: "https://www.cnn.com/2026/12/08/middleeast/saudi-arabia-kingdom-tower-houthi-attack-intl-hnk", img: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Trump orders halt to Ukraine aid and troop pullback in event of shutdown", region: "United States / Europe", time: "9 Dec 2026", summary: "The White House signalled that a US government shutdown would trigger an order to halt Ukraine aid and pull troops from Europe, deepening uncertainty for allies ahead of a funding deadline.", source: "The Wall Street Journal", url: "https://www.wsj.com/news/archive/2026/12/09", img: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Thailand launches airstrikes on Cambodia as border conflict reignites", region: "Southeast Asia", time: "9 Dec 2026", summary: "Thai fighter jets struck military targets inside Cambodia after deadly border clashes, displacing tens of thousands of civilians and putting a US-brokered truce under severe strain.", source: "AP News", url: "https://apnews.com/article/thailand-cambodia-airstrike-border-combat-62f2bc29dc4523b5e073ab46f34f1a45", img: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Israel's Eisenkot given one week to secure Knesset majority", region: "Israel", time: "9 Dec 2026", summary: "Yashar Party leader Gadi Eisenkot has one week to build a majority in the Knesset and replace Benjamin Netanyahu as prime minister, with a vote not expected before 10 December.", source: "The Indian Express", url: "https://indianexpress.com/article/education/today-news-headlines-for-school-assembly-december-9-2026-pm-modi-swears-to-end-drug-menace-in-punjab-10996418", img: "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Report: 14 US Navy members died by suicide across carrier strike groups", region: "United States", time: "9 Dec 2026", summary: "At least 14 US Navy members reportedly died by suicide and 124 attempted suicide across nine carrier strike groups since the war with Iran began on 28 February, according to a media tally.", source: "The Indian Express", url: "https://indianexpress.com/article/education/today-news-headlines-for-school-assembly-december-9-2026-pm-modi-swears-to-end-drug-menace-in-punjab-10996418", img: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "DR Congo plans to recruit 160,000 soldiers in major military expansion", region: "Africa", time: "9 Dec 2026", summary: "A military planning bill approved by both houses of parliament would more than double the size of the DRC's armed forces, backed by $15.45 billion in defence spending over four years.", source: "Reuters / Times of India", url: "https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-9-2026/liveblog/136571639.cms", img: "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "UN Security Council holds 11th poll on Guterres replacement", region: "United Nations", time: "9 Dec 2026", summary: "The Security Council continued its search for consensus on the next UN secretary-general, with diplomats warning the process could stretch on and face a contested General Assembly vote.", source: "The Jerusalem Post", url: "https://www.jpost.com/international/article-917503", img: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Gaza faces surge in suspected meningitis cases as winter deepens", region: "Gaza", time: "9 Dec 2026", summary: "More than 570 suspected meningitis cases have been reported in Gaza since mid-October, the WHO said, as plummeting temperatures and overcrowded shelters worsen the humanitarian crisis.", source: "UN News / Global Issues", url: "https://www.globalissues.org/news/2026/12/page/1", img: "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Somalia cholera cases jump more than 60% in three weeks", region: "Africa", time: "9 Dec 2026", summary: "The WHO warned that acute watery diarrhoea and suspected cholera cases have surged sharply as El Niño-linked floods contaminate water supplies and deepen a growing health emergency.", source: "UN News / Global Issues", url: "https://www.globalissues.org/news/2026/12/page/1", img: "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "UN refugee agency names 2026 Nansen Award winners", region: "Global", time: "9 Dec 2026", summary: "A Libyan human rights defender and a doctor serving the Thailand-Myanmar border were among five 'extraordinary individuals' honoured with UNHCR's Nansen Refugee Award in Geneva.", source: "UN News / Global Issues", url: "https://www.globalissues.org/news/2026/12/page/1", img: "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Broadcom earnings put AI chip demand in the spotlight", region: "Business / Tech", time: "9 Dec 2026", summary: "Broadcom reported quarterly results with investors focused on custom AI chips, as analysts watch whether customers such as Google, Meta and Anthropic can sustain multi-year infrastructure spending.", source: "Yahoo Finance", url: "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-heads-december-9-221033944.html", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Rivian hosts Autonomy & AI Day to showcase self-driving roadmap", region: "Technology", time: "9 Dec 2026", summary: "The electric vehicle maker presented progress on its autonomous driving platform, electrical architecture and AI systems in a livestreamed event for investors and customers.", source: "Yahoo Finance", url: "https://finance.yahoo.com/technology/ai/articles/media-advisory-rivian-host-autonomy-213000507.html", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "US emergency oil reserve falls to lowest level since 1983", region: "Business / Energy", time: "9 Dec 2026", summary: "The Strategic Petroleum Reserve has dropped to 316.5 million barrels, while analysts estimate a growing share of Gulf oil exports could bypass the Strait of Hormuz in coming years.", source: "WION", url: "https://www.youtube.com/watch?v=CbuAmDK61Tw", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "OECD raises 2026 global growth forecast to 3.2%", region: "Business / World", time: "9 Dec 2026", summary: "The OECD lifted its outlook for the global economy citing resilient AI investment, even as higher oil prices and conflict in the Gulf weigh on trade, shipping and household costs.", source: "Medium / OECD", url: "https://medium.com/newsbusinesses/worlds-economy-faces-threat-of-ai-driven-market-crash-and-fallout-from-middle-east-war-acf7f5323a79", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Philippines unemployment rises to 5.7% as jobless total hits 3.02 million", region: "Asia-Pacific", time: "9 Dec 2026", summary: "The number of jobless Filipinos rose to 3.02 million in October 2026, with the unemployment rate at 5.7%, according to the country's latest labour force data.", source: "GMA News", url: "https://www.facebook.com/gmanews/posts/1822498689921780", img: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Philippines exceeds 2026 investment approvals target", region: "Asia-Pacific", time: "9 Dec 2026", summary: "The Board of Investments approved PHP1.003 trillion in investments as of 24 November, surpassing its full-year target before the end of 2026.", source: "Bernama", url: "https://www.bernama.com/en/news.php?id=2645695", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Indonesia eyes US reciprocal tariff deal by December or January", region: "Asia-Pacific", time: "9 Dec 2026", summary: "Indonesia aims to finalise a reciprocal tariff agreement with the United States by December 2026 or January 2027, its coordinating economic minister said.", source: "Bernama / Antara", url: "https://www.bernama.com/en/news.php?id=2645695", img: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Singapore to lower alcohol limits for drink-driving from March 2027", region: "Asia-Pacific", time: "9 Dec 2026", summary: "Singapore announced tighter drink-driving limits taking effect on 1 March 2027, saying current thresholds leave lives at serious risk.", source: "Bernama / CNA", url: "https://www.bernama.com/en/news.php?id=2645695", img: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "Laos and Myanmar pledge joint action on cross-border crime", region: "Asia-Pacific", time: "9 Dec 2026", summary: "The two neighbours agreed to maintain border stability and step up cooperation against drug and human trafficking, online scams and illegal gambling.", source: "Bernama", url: "https://www.bernama.com/en/news.php?id=2645695", img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&h=506&fit=crop&auto=format&q=70" },
+  { title: "UN condemns attacks on hospitals as US and Russia abstain", region: "United Nations", time: "9 Dec 2026", summary: "The Security Council adopted a resolution demanding an end to attacks on medical facilities in Gaza, Ukraine, Sudan and beyond, with Washington and Moscow abstaining.", source: "WMUR / AP", url: "https://www.wmur.com/article/un-condemns-hospital-attacks-us-russia-abstain/74635572", img: "https://images.unsplash.com/photo-1473186505569-9c61870c11f9?w=900&h=506&fit=crop&auto=format&q=70" },
+];
+
+const posts = [
+  {
+    slug: "morning-tea",
+    title: "Morning Tea and the Sound of the City",
+    tag: "Life",
+    emoji: "☕",
+    hue: 18,
+    date: "5 December 2026",
+    read: "3 min read",
+    excerpt: "The shape of a day is settled in its first few minutes — long before we notice.",
+    body: [
+      "At six in the morning the city is still half asleep. Outside my window there are only two sounds: a temple bell somewhere in the distance, and the little bells on a passing rickshaw. I sit with a cup of tea and think that the shape of a day is settled in these first few minutes, long before we notice.",
+      "I used to believe that only big events gave a day its meaning. Now I think it is the small repetitions that hold everything up — one cup of tea, ten quiet minutes, a place to breathe out.",
+      "> Even the busiest person in the city has the right to stop and look at the sky.",
+      "This morning a sparrow landed on the balcony rail. I didn't move. Neither did she. I don't know how long we stayed like that, but my tea went cold.",
+      "Sometimes it seems that life is not about achieving something enormous, but about noticing these small pauses and keeping them."
+    ]
+  },
+  {
+    slug: "why-we-write",
+    title: "Why Do We Write?",
+    tag: "Writing",
+    emoji: "✍️",
+    hue: 205,
+    date: "28 November 2026",
+    read: "4 min read",
+    excerpt: "Paper doesn't judge, doesn't hurry. It simply holds.",
+    body: [
+      "Writing feels like a kind of speech that becomes complete only when no one is listening. Paper doesn't judge, doesn't hurry. It simply holds.",
+      "Some people write because they don't want to forget. Some write because they want to remember. They are two sides of the same coin.",
+      "> Much of what was never written down never quite happened — at least not in memory.",
+      "So what happens if you write for fifteen minutes a day? At first, nothing. After a month, your own voice starts to sound familiar.",
+      "You don't need talent to write. You need a notebook and a little stubbornness."
+    ]
+  },
+  {
+    slug: "big-dreams-small-town",
+    title: "Big Dreams in a Small Town",
+    tag: "Fiction",
+    emoji: "🌙",
+    hue: 265,
+    date: "14 November 2026",
+    read: "5 min read",
+    excerpt: "Rafiq's family kept an old telescope on their roof. Nobody in town knew what he saw through it.",
+    body: [
+      "Rafiq's family kept an old telescope on their roof. The lens was scratched and the tripod had rusted, but every night he climbed up there anyway.",
+      "The neighbours said the boy must be mad. What was the point of staying up late to look at the sky? Rafiq said nothing.",
+      "One evening he took me up with him. “Look,” he said. I put my eye to the lens. In the dark, a small point of light was trembling.",
+      "“What is it?” I asked.",
+      "Rafiq smiled. “That's my home. A long way from this town.”",
+      "That was when I understood: the size of a dream is not limited by the size of the town."
+    ]
+  },
+  {
+    slug: "slow-reading",
+    title: "The Slow Pleasure of Reading Books",
+    tag: "Books",
+    emoji: "📚",
+    hue: 42,
+    date: "30 October 2026",
+    read: "3 min read",
+    excerpt: "You scroll and the evening disappears — yet forty pages into a book you fall asleep. What is going on?",
+    body: [
+      "You scroll and the evening disappears. Yet forty pages into a book you fall asleep. For years I assumed the problem was me.",
+      "Then I realised it was about the speed of attention. Screens train us to want something new every few seconds. A book asks for the opposite: to stay in one place for a long time.",
+      "> Reading slowly is not reading less. Reading slowly is going inside.",
+      "Now I read only ten pages a day. But I think about those ten pages all day. Reading like that stays with you; scrolling doesn't.",
+      "And there's no rush to finish a book. Once it's finished, it won't be beside you any more."
+    ]
+  },
+  {
+    slug: "technology-and-people",
+    title: "Technology and the Human Being",
+    tag: "Technology",
+    emoji: "🧠",
+    hue: 140,
+    date: "18 October 2026",
+    read: "4 min read",
+    excerpt: "Technology saves us time, and then takes that time away again. In between, we stand there.",
+    body: [
+      "Technology saves us time, and then takes that time away again. In between, we stand there with a bright screen in our hands.",
+      "But the fault isn't the machine's. A knife can cook a meal or cause a wound. The question is always about intention.",
+      "> The more powerful the tool, the more attention it demands — otherwise it ends up driving us.",
+      "A friend of mine leaves his phone in another room every evening for an hour. He calls it the cheapest therapy he knows.",
+      "Perhaps we don't need to live without technology — just at a little distance from it. Enough, and no more."
+    ]
+  }
+];
+
+const state = { tag: "All", q: "" };
+const app = document.getElementById("app");
+const themeBtn = document.getElementById("themeBtn");
+const tags = ["All", ...new Set(posts.map(p => p.tag))];
+
+function cover(p){
+  return "background:linear-gradient(135deg,hsl(" + p.hue + ", 68%, 80%),hsl(" + ((p.hue + 38) % 360) + ", 58%, 62%))";
+}
+
+function card(p, i){
+  return '<a class="card" href="#/post/' + p.slug + '" data-i="' + i + '">' +
+    '<div class="cover" style="' + cover(p) + '"><span class="emoji">' + p.emoji + '</span></div>' +
+    '<div class="card-body">' +
+      '<p class="tag">' + p.tag + '</p>' +
+      '<h3>' + p.title + '</h3>' +
+      '<p class="excerpt">' + p.excerpt + '</p>' +
+      '<p class="meta">' + p.date + '<span class="sep"></span>' + p.read + '</p>' +
+    '</div>' +
+  '</a>';
+}
+
+const adLinks = [
+  "https://arwf.org/4/08049da3d9423cd9c447b61027d720f2",
+  "https://asiafilm.org/4/862c5d4f17bd461db858feba8d4d2ed7",
+  "https://auctionr.org/4/b527630a776743a9c372dde553ff1d0b",
+  "https://asiafilm.org/4/51e86e2fd28cfbd1618e9f777f23f6f3",
+  "https://asiafilm.org/4/89aeddf8bc812aafe0a11b1fe8b0eede",
+  "https://auctionr.org/4/26cf1f420acb50aa65faafb6906f07e1"
+];
+function adLink(i){ return adLinks[i % adLinks.length]; }
+
+/* in-feed ad units (mounted inside isolated iframes so scripts run safely) */
+const feedAds = [
+  { key: "53b45c9ca09375fa8b8b62ac153312cf", w: 300, h: 250 },
+  { key: "0ce5f412eb5081b2217efd8df021ce34", w: 468, h: 60 }
+];
+
+function adFrame(key, w, h){
+  const frame = document.createElement("iframe");
+  frame.width = w;
+  frame.height = h;
+  frame.title = "Advertisement";
+  frame.setAttribute("scrolling", "no");
+  frame.setAttribute("frameborder", "0");
+  frame.style.cssText = "border:0;display:block;margin:0 auto;max-width:100%";
+  frame.srcdoc =
+    '<!doctype html><html><head><meta charset="utf-8">' +
+    '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>' +
+    '<scr' + 'ipt>atOptions=' + JSON.stringify({ key: key, format: "iframe", height: h, width: w, params: {} }) + ';</scr' + 'ipt>' +
+    '<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/' + key + '"></scr' + 'ipt>' +
+    '</body></html>';
+  return frame;
+}
+
+function mountAds(root){
+  (root || document).querySelectorAll(".ad-mount").forEach(function(box){
+    if (box.dataset.done) return;
+    box.dataset.done = "1";
+    box.appendChild(adFrame(box.dataset.key, +box.dataset.w, +box.dataset.h));
+  });
+}
+
+function newsCard(n, i){
+  return '<article class="news-card">' +
+    '<a class="news-media" href="' + adLink(i) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Sponsored: open offer">' +
+      '<img src="' + n.img + '" alt="' + n.title.replace(/"/g,'&quot;') + '" loading="lazy">' +
+    '</a>' +
+    '<div class="news-top">' +
+      '<p class="news-kicker">' + n.region + '</p>' +
+      '<span class="news-time">' + n.time + '</span>' +
+    '</div>' +
+    '<h3><a href="' + n.url + '" target="_blank" rel="noopener noreferrer">' + n.title + '</a></h3>' +
+    '<p>' + n.summary + '</p>' +
+    '<p class="news-source">Source: <a href="' + n.url + '" target="_blank" rel="noopener noreferrer">' + n.source + '</a></p>' +
+  '</article>';
+}
+
+function homeHTML(){
+  return '' +
+  '<section class="hero">' +
+    '<p class="eyebrow">International news &amp; stories</p>' +
+    '<h1>World news,<br><span>clear and daily.</span></h1>' +
+    '<p class="lede">Aura News brings you a daily roundup of important international headlines — plus thoughtful essays on life, books, fiction and technology.</p>' +
+  '</section>' +
+  '<section class="posts" id="news">' +
+    '<div class="section-head">' +
+      '<div>' +
+        '<p class="eyebrow" style="margin-bottom:10px">Daily roundup</p>' +
+        '<h2>International News</h2>' +
+      '</div>' +
+      '<p class="updated-note">Updated: 9 December 2026</p>' +
+    '</div>' +
+    '<div class="news-list">' + news.map(function(n,i){
+      var card = newsCard(n,i);
+      if ((i + 1) % 2 === 0 && i < news.length - 1){
+        var a = feedAds[Math.floor(i / 2) % feedAds.length];
+        card += '<div class="news-ad ad-mount" data-key="' + a.key + '" data-w="' + a.w + '" data-h="' + a.h + '">' +
+          '<p class="ad-label">Advertisement</p></div>';
+      }
+      return card;
+    }).join('') + '</div>' +
+  '</section>' +
+  '<section class="posts" id="posts">' +
+    '<div class="section-head">' +
+      '<div>' +
+        '<p class="eyebrow" style="margin-bottom:10px">From the blog</p>' +
+        '<h2>Essays &amp; Stories</h2>' +
+      '</div>' +
+    '</div>' +
+    '<div class="toolbar">' +
+      '<div class="chips" id="chips">' +
+        tags.map(t => '<button type="button" class="chip' + (t === state.tag ? ' active' : '') + '" data-tag="' + t + '">' + t + '</button>').join('') +
+      '</div>' +
+      '<label class="search">🔍<input id="q" type="search" placeholder="Search posts…"></label>' +
+    '</div>' +
+    '<div class="grid" id="grid">' + posts.map(card).join('') + '</div>' +
+    '<p class="empty" id="empty" hidden>Nothing found. Try another word.</p>' +
+  '</section>' +
+  '<section class="about" id="about">' +
+    '<div class="about-inner">' +
+      '<img class="avatar" src="favicon.svg" alt="Aura News logo" width="64" height="64">' +
+      '<div>' +
+        '<h2>About</h2>' +
+        '<p>Aura News is an independent blog about the quiet side of modern life: morning tea, unfinished books, small-town dreams, and the tools we live with. No breaking news, no noise — just essays that take their time.</p>' +
+        '<p class="sig">Coverage: <b>World News</b> · <b>Politics</b> · <b>Business</b> · <b>Technology</b> · <b>Culture</b></p>' +
+        '<p class="sig">Say hello: <a href="mailto:bayejidislam2010@gmail.com">bayejidislam2010@gmail.com</a></p>' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+}
+
+function bindHome(){
+  const chips = document.getElementById("chips");
+  const grid = document.getElementById("grid");
+  const empty = document.getElementById("empty");
+  const q = document.getElementById("q");
+  const cards = [...grid.querySelectorAll(".card")];
+
+  function apply(){
+    let visible = 0;
+    cards.forEach(c => {
+      const p = posts[+c.dataset.i];
+      const okTag = state.tag === "All" || p.tag === state.tag;
+      const hay = (p.title + " " + p.excerpt + " " + p.tag).toLowerCase();
+      const okQ = !state.q || hay.indexOf(state.q) !== -1;
+      const show = okTag && okQ;
+      c.hidden = !show;
+      if (show) visible++;
+    });
+    empty.hidden = visible > 0;
+  }
+
+  chips.addEventListener("click", e => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    state.tag = b.dataset.tag;
+    chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b));
+    apply();
+  });
+
+  q.addEventListener("input", () => {
+    state.q = q.value.trim().toLowerCase();
+    apply();
+  });
+
+  apply();
+}
+
+function renderHome(){
+  document.title = "Aura News — International News Daily";
+  document.body.classList.remove("reading");
+  window.scrollTo(0, 0);
+  app.innerHTML = homeHTML();
+  bindHome();
+  mountAds(app);
+}
+
+function renderPost(p){
+  document.title = p.title + " — Aura News";
+  document.body.classList.add("reading");
+  window.scrollTo(0, 0);
+
+  const paragraphs = p.body.map(line =>
+    line.indexOf("> ") === 0
+      ? '<blockquote>' + line.slice(2) + '</blockquote>'
+      : '<p>' + line + '</p>'
+  ).join("");
+
+  app.innerHTML =
+    '<article class="post">' +
+      '<a class="back" href="#/">← All writing</a>' +
+      '<header>' +
+        '<p class="tag">' + p.tag + '</p>' +
+        '<h1>' + p.title + '</h1>' +
+        '<p class="meta">' + p.date + '<span class="sep"></span>' + p.read + '</p>' +
+      '</header>' +
+      '<div class="banner" style="' + cover(p) + '"><span>' + p.emoji + '</span></div>' +
+      '<div class="body">' + paragraphs + '</div>' +
+      '<div class="sponsor-box">' +
+        '<p class="sponsor-note">Sponsored</p>' +
+        '<a class="sponsor-btn" href="' + adLink(Math.floor(Math.random() * adLinks.length)) + '" target="_blank" rel="nofollow sponsored noopener">See today\'s recommended offer →</a>' +
+      '</div>' +
+      '<div class="post-foot">' +
+        '<a class="back" href="#/">← Back to all posts</a>' +
+        '<div class="post-tags"><span>#' + p.tag + '</span></div>' +
+      '</div>' +
+    '</article>';
+
+  requestAnimationFrame(updateProgress);
+}
+
+function route(){
+  const hash = location.hash.replace(/^#/, "") || "/";
+  const m = hash.match(/^\/post\/([\w-]+)$/);
+  if (m){
+    const p = posts.find(x => x.slug === m[1]);
+    if (p){ renderPost(p); return; }
+  }
+  renderHome();
+}
+
+/* reading progress */
+const bar = document.getElementById("progress");
+function updateProgress(){
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+  bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+}
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+
+/* section nav */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-nav]");
+  if (!a) return;
+  e.preventDefault();
+  const target = a.dataset.nav;
+  const go = () => {
+    if (target === "top"){
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const el = document.getElementById(target);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+  if (!document.getElementById(target)){
+    location.hash = "#/";
+    setTimeout(go, 80);
+  } else {
+    go();
+  }
+});
+
+/* theme */
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+  themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  try { localStorage.setItem("auranews-theme", t); } catch (e) {}
+}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("auranews-theme") || "light"; } catch (e) {}
+setTheme(savedTheme);
+themeBtn.addEventListener("click", () => {
+  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+/* offer popup */
+const offerOverlay = document.getElementById("offerOverlay");
+const offerCta = document.getElementById("offerCta");
+
+function offerSeen(){
+  try { return sessionStorage.getItem("auranews-offer-seen"); } catch (e) { return null; }
+}
+function markOfferSeen(){
+  try { sessionStorage.setItem("auranews-offer-seen", "1"); } catch (e) {}
+}
+function offerIndex(){
+  let n = 0;
+  try { n = parseInt(sessionStorage.getItem("auranews-offer-count") || "0", 10) || 0; } catch (e) {}
+  return n;
+}
+function bumpOfferIndex(){
+  try { sessionStorage.setItem("auranews-offer-count", String(offerIndex() + 1)); } catch (e) {}
+}
+
+function openOffer(){
+  if (!offerOverlay) return;
+  offerCta.href = adLink(offerIndex());
+  offerOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  bumpOfferIndex();
+}
+function closeOffer(){
+  if (!offerOverlay) return;
+  offerOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+  markOfferSeen();
+}
+
+if (offerOverlay){
+  document.getElementById("offerClose").addEventListener("click", closeOffer);
+  document.getElementById("offerSkip").addEventListener("click", closeOffer);
+  offerOverlay.addEventListener("click", e => { if (e.target === offerOverlay) closeOffer(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && offerOverlay.classList.contains("open")) closeOffer();
+  });
+  offerCta.addEventListener("click", markOfferSeen);
+  if (!offerSeen()){
+    setTimeout(openOffer, 9000);
+  }
+}
+
+/* rotate footer sponsored link */
+(function(){
+  const fs = document.getElementById("footSponsor");
+  if (fs) fs.href = adLink(Math.floor(Math.random() * adLinks.length));
+})();
+
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
