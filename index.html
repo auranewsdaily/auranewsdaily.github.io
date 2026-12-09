@@ -169,6 +169,9 @@
     margin:1.8em 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent);
     font-size:1.25rem;color:var(--muted);font-style:italic;line-height:1.7;
   }
+  .banner-slot{margin:30px auto 0;text-align:center}
+  .banner-ad{position:relative;overflow:hidden;margin:0 auto;max-width:468px}
+  .banner-ad iframe{display:block;margin:0 auto;border:0;max-width:100%}
   .news-layout{display:grid;gap:26px;align-items:start}
   .news-main{min-width:0}
   .news-side{display:none}
@@ -447,10 +450,10 @@ const adLinks = [
 function adLink(i){ return adLinks[i % adLinks.length]; }
 
 /* in-feed ad units (mounted inside isolated iframes so scripts run safely) */
-const feedAds = [
-  { key: "53b45c9ca09375fa8b8b62ac153312cf", w: 300, h: 250 },
-  { key: "0ce5f412eb5081b2217efd8df021ce34", w: 468, h: 60 }
-];
+const adUnits = {
+  rectangle: { key: "53b45c9ca09375fa8b8b62ac153312cf", w: 300, h: 250 },
+  banner:    { key: "0ce5f412eb5081b2217efd8df021ce34", w: 468, h: 60 }
+};
 
 function adFrame(key, w, h){
   const frame = document.createElement("iframe");
@@ -475,11 +478,30 @@ function mountAds(root){
     box.dataset.done = "1";
     box.appendChild(adFrame(box.dataset.key, +box.dataset.w, +box.dataset.h));
   });
+  requestAnimationFrame(fitAdFrames);
 }
+
+/* scale fixed-size banners down on narrow screens so nothing overflows */
+function fitAdFrames(){
+  document.querySelectorAll(".banner-ad").forEach(function(box){
+    const f = box.querySelector("iframe");
+    if (!f) return;
+    const w = +box.dataset.w || f.width;
+    const h = +box.dataset.h || f.height;
+    const avail = (box.parentElement ? box.parentElement.clientWidth : box.clientWidth) || w;
+    const scale = Math.min(1, avail / w);
+    f.style.width = w + "px";
+    f.style.height = h + "px";
+    f.style.transformOrigin = "top center";
+    f.style.transform = scale < 1 ? "scale(" + scale + ")" : "none";
+    box.style.height = (h * scale) + "px";
+  });
+}
+window.addEventListener("resize", function(){ requestAnimationFrame(fitAdFrames); });
 
 function newsCard(n, i){
   return '<article class="news-card">' +
-    '<a class="news-media" href="' + adLink(i) + '" target="_blank" rel="nofollow sponsored noopener" aria-label="Sponsored: open offer">' +
+    '<a class="news-media" href="' + n.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + n.title.replace(/"/g,'&quot;') + '">' +
       '<img src="' + n.img + '" alt="' + n.title.replace(/"/g,'&quot;') + '" loading="lazy">' +
     '</a>' +
     '<div class="news-top">' +
@@ -499,6 +521,11 @@ function homeHTML(){
     '<h1>World news,<br><span>clear and daily.</span></h1>' +
     '<p class="lede">Aura News brings you a daily roundup of important international headlines — plus thoughtful essays on life, books, fiction and technology.</p>' +
   '</section>' +
+  /* ===== ADSTERRA: TOP BANNER — 468x60 ===== */
+  '<div class="banner-slot" aria-label="Advertisement">' +
+    '<p class="ad-label">Advertisement</p>' +
+    '<div class="banner-ad ad-mount" data-key="' + adUnits.banner.key + '" data-w="' + adUnits.banner.w + '" data-h="' + adUnits.banner.h + '"></div>' +
+  '</div>' +
   '<section class="posts" id="news">' +
     '<div class="section-head">' +
       '<div>' +
@@ -512,9 +539,8 @@ function homeHTML(){
         /* ===== ADSTERRA: BETWEEN ARTICLES (in-feed units are injected here) ===== */
         '<div class="news-list">' + news.map(function(n,i){
           var card = newsCard(n,i);
-          if ((i + 1) % 2 === 0 && i < news.length - 1){
-            var a = feedAds[Math.floor(i / 2) % feedAds.length];
-            card += '<div class="news-ad ad-mount" data-key="' + a.key + '" data-w="' + a.w + '" data-h="' + a.h + '">' +
+          if (i === Math.floor((news.length - 1) / 2)){
+            card += '<div class="news-ad ad-mount" data-key="' + adUnits.rectangle.key + '" data-w="' + adUnits.rectangle.w + '" data-h="' + adUnits.rectangle.h + '">' +
               '<p class="ad-label">Advertisement</p></div>';
           }
           return card;
