@@ -178,6 +178,22 @@
   footer.site-foot{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
   footer.site-foot .heart{color:var(--accent)}
 
+  /* offer popup */
+  .offer-overlay{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
+  .offer-overlay.open{display:flex}
+  .offer-card{position:relative;width:100%;max-width:420px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);animation:offerIn .25s ease}
+  @keyframes offerIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .offer-close{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer;padding:6px;border-radius:8px}
+  .offer-close:hover{color:var(--text)}
+  .offer-tag{margin:0 0 12px;font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .offer-badge{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--accent);color:#fff}
+  .offer-card h2{font-family:var(--serif);font-size:1.5rem;line-height:1.3;margin:0 0 10px}
+  .offer-card p.offer-text{margin:0 0 20px;color:var(--muted);font-size:.96rem;line-height:1.65}
+  .offer-cta{display:block;width:100%;box-sizing:border-box;background:var(--accent);color:#fff;text-decoration:none;padding:13px 20px;border-radius:999px;font-family:var(--sans);font-size:1rem;font-weight:600;transition:transform .15s,opacity .15s}
+  .offer-cta:hover{transform:translateY(-1px);opacity:.92}
+  .offer-skip{margin:14px 0 0;font-family:var(--sans);font-size:.82rem;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;padding:6px}
+  .offer-skip:hover{color:var(--text)}
+
   /* ad slot */
   .ad-slot{margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);text-align:center}
   .ad-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
@@ -273,6 +289,18 @@
   <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/2a7842bb88ea1e5a75e35ac4842b5aa7"></script>
   <div id="container-2a7842bb88ea1e5a75e35ac4842b5aa7"></div>
 </section>
+
+<div class="offer-overlay" id="offerOverlay" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+  <div class="offer-card">
+    <button class="offer-close" id="offerClose" type="button" aria-label="Close offer">&times;</button>
+    <div class="offer-badge" aria-hidden="true">✦</div>
+    <p class="offer-tag">Sponsored</p>
+    <h2 id="offerTitle">A handpicked offer for you</h2>
+    <p class="offer-text">Take a quick look at today's recommended offer. It opens in a new tab — your reading stays right here.</p>
+    <a class="offer-cta" id="offerCta" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" target="_blank" rel="nofollow sponsored noopener">See today's offer →</a>
+    <p><button class="offer-skip" id="offerSkip" type="button">No thanks, keep reading</button></p>
+  </div>
+</div>
 
 <footer class="wrap site-foot">© 2026 Aura News · Made with love and a little ink <span class="heart">♥</span> · <a href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" rel="nofollow sponsored noopener" target="_blank">Sponsored</a></footer>
 
@@ -610,6 +638,52 @@ setTheme(savedTheme);
 themeBtn.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
+
+/* offer popup */
+const offerOverlay = document.getElementById("offerOverlay");
+const offerCta = document.getElementById("offerCta");
+
+function offerSeen(){
+  try { return sessionStorage.getItem("auranews-offer-seen"); } catch (e) { return null; }
+}
+function markOfferSeen(){
+  try { sessionStorage.setItem("auranews-offer-seen", "1"); } catch (e) {}
+}
+function offerIndex(){
+  let n = 0;
+  try { n = parseInt(sessionStorage.getItem("auranews-offer-count") || "0", 10) || 0; } catch (e) {}
+  return n;
+}
+function bumpOfferIndex(){
+  try { sessionStorage.setItem("auranews-offer-count", String(offerIndex() + 1)); } catch (e) {}
+}
+
+function openOffer(){
+  if (!offerOverlay) return;
+  offerCta.href = adLink(offerIndex());
+  offerOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  bumpOfferIndex();
+}
+function closeOffer(){
+  if (!offerOverlay) return;
+  offerOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+  markOfferSeen();
+}
+
+if (offerOverlay){
+  document.getElementById("offerClose").addEventListener("click", closeOffer);
+  document.getElementById("offerSkip").addEventListener("click", closeOffer);
+  offerOverlay.addEventListener("click", e => { if (e.target === offerOverlay) closeOffer(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && offerOverlay.classList.contains("open")) closeOffer();
+  });
+  offerCta.addEventListener("click", markOfferSeen);
+  if (!offerSeen()){
+    setTimeout(openOffer, 9000);
+  }
+}
 
 window.addEventListener("hashchange", route);
 route();
