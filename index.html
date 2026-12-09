@@ -547,7 +547,7 @@ function homeHTML(){
     '<div class="news-list">' + news.map(function(n,i){
       var card = newsCard(n,i);
       if ((i + 1) % 2 === 0 && i < news.length - 1){
-        var a = feedAds[(i / 2) % feedAds.length];
+        var a = feedAds[Math.floor(i / 2) % feedAds.length];
         card += '<div class="news-ad ad-mount" data-key="' + a.key + '" data-w="' + a.w + '" data-h="' + a.h + '">' +
           '<p class="ad-label">Advertisement</p></div>';
       }
