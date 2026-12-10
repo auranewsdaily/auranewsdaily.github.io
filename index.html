@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura News — International News Daily</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="Aura News — daily international news headlines from around the world, with clear summaries and links to original sources.">
+<meta name="description" content="Aura News — daily international news headlines in English and Bengali, with clear summaries and links to original sources.">
 <link rel="canonical" href="https://auranewsdaily.github.io/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aura News">
 <meta property="og:title" content="Aura News — International News Daily">
-<meta property="og:description" content="Daily international news headlines from around the world, with clear summaries and links to original sources.">
+<meta property="og:description" content="Daily international news headlines in English and Bengali, with clear summaries and links to original sources.">
 <meta property="og:url" content="https://auranewsdaily.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Aura News — International News Daily">
-<meta name="twitter:description" content="Daily international news headlines from around the world.">
+<meta name="twitter:description" content="Daily international news headlines in English and Bengali.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "NewsMediaOrganization",
   "name": "Aura News",
   "url": "https://auranewsdaily.github.io/",
-  "description": "Daily international news headlines from around the world.",
+  "description": "Daily international news headlines in English and Bengali.",
   "email": "bayejidislam2010@gmail.com"
 }
 </script>
@@ -93,6 +93,7 @@
     transition:transform .15s, border-color .15s;
   }
   .icon-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+  .lang-btn{width:auto;padding:0 12px;font-size:.82rem;font-weight:600;letter-spacing:.02em}
 
   /* hero */
   .hero{padding:clamp(48px,8vw,88px) 0 28px;max-width:780px}
@@ -245,8 +246,11 @@
   }
 
   @media (max-width:560px){
-    .head-inner{padding:10px 0}
+    .head-inner{padding:10px 0;gap:8px}
+    .brand{font-size:0;gap:0}
     nav.main a{padding:7px 9px;font-size:.9rem}
+    nav.main a[data-nav="top"]{display:none}
+    .lang-btn{padding:0 10px}
     .brand{font-size:1.25rem}
     .brand .logo{width:32px;height:32px;border-radius:10px}
     .hero{padding-top:40px}
@@ -268,9 +272,10 @@
   <div class="wrap head-inner">
     <a class="brand" href="#/"><img class="logo" src="favicon.svg" alt="" width="36" height="36">Aura News<span class="dot">.</span></a>
     <nav class="main">
-      <a href="#/" data-nav="top">Home</a>
-      <a href="#/" data-nav="news">News</a>
-      <a href="#/" data-nav="about">About</a>
+      <a href="#/" data-nav="top" data-i18n="navHome">Home</a>
+      <a href="#/" data-nav="news" data-i18n="navNews">News</a>
+      <a href="#/" data-nav="about" data-i18n="navAbout">About</a>
+      <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch to Bengali">বাংলা</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme">🌙</button>
     </nav>
   </div>
@@ -279,7 +284,7 @@
 <!-- ===== ADSTERRA: HEADER — 728x90 desktop / 320x50 mobile ===== -->
 <div class="wrap top-ads">
   <div class="ad ad-leaderboard">
-    <p class="ad-label">Advertisement</p>
+    <p class="ad-label" data-i18n="ad">Advertisement</p>
     <script>
       atOptions = {
         'key' : 'efa5f76a820ff16cf6dc688b88ed4dbb',
@@ -292,7 +297,7 @@
     <script data-cfasync="false" src="https://bicea.org/22/efa5f76a820ff16cf6dc688b88ed4dbb"></script>
   </div>
   <div class="ad ad-mobile">
-    <p class="ad-label">Advertisement</p>
+    <p class="ad-label" data-i18n="ad">Advertisement</p>
     <script>
       atOptions = {
         'key' : '9cacda3f5ee9d0e593eadacb49ff004a',
@@ -312,7 +317,7 @@
 
 <!-- ===== ADSTERRA: FOOTER — Native Banner ===== -->
 <section class="wrap ad-slot" aria-label="Advertisement">
-  <p class="ad-label">Advertisement</p>
+  <p class="ad-label" data-i18n="ad">Advertisement</p>
   <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/2a7842bb88ea1e5a75e35ac4842b5aa7"></script>
   <div id="container-2a7842bb88ea1e5a75e35ac4842b5aa7"></div>
 </section>
@@ -322,45 +327,53 @@
   <div class="offer-card">
     <button class="offer-close" id="offerClose" type="button" aria-label="Close offer">&times;</button>
     <div class="offer-badge" aria-hidden="true">✦</div>
-    <p class="offer-tag">Sponsored</p>
-    <h2 id="offerTitle">A handpicked offer for you</h2>
-    <p class="offer-text">Take a quick look at today's recommended offer. It opens in a new tab — your reading stays right here.</p>
-    <a class="offer-cta" id="offerCta" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" target="_blank" rel="nofollow sponsored noopener">See today's offer →</a>
-    <p><button class="offer-skip" id="offerSkip" type="button">No thanks, keep reading</button></p>
+    <p class="offer-tag" data-i18n="offerTag">Sponsored</p>
+    <h2 id="offerTitle" data-i18n="offerTitle">A handpicked offer for you</h2>
+    <p class="offer-text" data-i18n="offerText">Take a quick look at today's recommended offer. It opens in a new tab — your reading stays right here.</p>
+    <a class="offer-cta" id="offerCta" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" target="_blank" rel="nofollow sponsored noopener" data-i18n="offerCta">See today's offer →</a>
+    <p><button class="offer-skip" id="offerSkip" type="button" data-i18n="offerSkip">No thanks, keep reading</button></p>
   </div>
 </div>
 
-<footer class="wrap site-foot">© 2026 Aura News · Made with love and a little ink <span class="heart">♥</span> · <a id="footSponsor" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" rel="nofollow sponsored noopener" target="_blank">Sponsored</a></footer>
+<footer class="wrap site-foot"><span data-i18n="footer">© 2026 Aura News</span> · <span data-i18n="footerMade">Made with love and a little ink</span> <span class="heart">♥</span> · <a id="footSponsor" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" rel="nofollow sponsored noopener" target="_blank" data-i18n="sponsored">Sponsored</a></footer>
 
 <script>
+/* NEWS_DATA_START */
 const news = [
-  { title: "Iran orders national shutdown as fuel shortages and flu cases surge", region: "Middle East", time: "9 Dec 2026", summary: "Tens of millions of people across Iran observed an impromptu one-day shutdown ordered by the government, which cited the need to conserve fuel and slow a sharp rise in flu cases.", source: "BBC News", url: "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o", img: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "More than 110 flights cancelled in Japan after airport software outage", region: "Asia-Pacific", time: "9 Dec 2026", summary: "Japan Airlines and ANA cancelled more than 110 flights after an outage at check-in systems used by dozens of airports. Provider Amadeus said its systems were recovering, but carriers warned delays would persist.", source: "BBC News", url: "https://www.bbc.co.uk/news/articles/cqkg5p9w8970o", img: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Bangladesh dengue cases near 200,000 as hospitals struggle", region: "South Asia", time: "9 Dec 2026", summary: "Bangladesh has recorded nearly 200,000 dengue cases and at least 538 deaths this year, with unusual rainfall and record heat extending mosquito breeding beyond the monsoon season.", source: "Al Jazeera", url: "https://www.aljazeera.com/video/newsfeed/2026/12/9/9-12-sv-bangladesh-dengue-outbreak-hospitals-climate-weather", img: "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Putin says Russia will take all of Zaporizhzhia and Donetsk", region: "Europe", time: "9 Dec 2026", summary: "President Vladimir Putin told his top general that Russia will take the whole of Ukraine's Zaporizhzhia region in time, as Moscow's forces prepare to storm the city and Kyiv still holds about 8% of Donetsk.", source: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/12/9/putin-says-russia-will-take-all-of-zaporizhzhia-donetsk-regions", img: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Far-right AfD takes power in a German state for the first time since WWII", region: "Europe", time: "9 Dec 2026", summary: "Lawmakers in Saxony-Anhalt elected AfD leader Ulrich Siegmund as state premier, the first time the far right has led a regional government in Germany since World War Two. Chancellor Friedrich Merz called it a profound turning point.", source: "BBC News", url: "https://www.bbc.co.uk/news/articles/cj5y177legd0o", img: "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Spotify to cut about 5% of staff as it reorganises", region: "Business / Tech", time: "9 Dec 2026", summary: "Spotify said it will cut about 5% of its workforce — roughly 400 jobs — as it reorganises leadership, and warned that a further 250 roles could be affected in 2027.", source: "CNBC", url: "https://www.cnbc.com/2026/12/09/spotify-layoff-workforce-job-cuts.html", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Saudi Arabia's Kingdom Tower damaged in suspected Houthi attack", region: "Middle East", time: "9 Dec 2026", summary: "A missile strike damaged Riyadh's iconic 302-metre Kingdom Tower, a landmark housing a Four Seasons hotel, offices and luxury apartments, in what officials described as a suspected Houthi attack.", source: "CNN", url: "https://www.cnn.com/2026/12/08/middleeast/saudi-arabia-kingdom-tower-houthi-attack-intl-hnk", img: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Trump orders halt to Ukraine aid and troop pullback in event of shutdown", region: "United States / Europe", time: "9 Dec 2026", summary: "The White House signalled that a US government shutdown would trigger an order to halt Ukraine aid and pull troops from Europe, deepening uncertainty for allies ahead of a funding deadline.", source: "The Wall Street Journal", url: "https://www.wsj.com/news/archive/2026/12/09", img: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Thailand launches airstrikes on Cambodia as border conflict reignites", region: "Southeast Asia", time: "9 Dec 2026", summary: "Thai fighter jets struck military targets inside Cambodia after deadly border clashes, displacing tens of thousands of civilians and putting a US-brokered truce under severe strain.", source: "AP News", url: "https://apnews.com/article/thailand-cambodia-airstrike-border-combat-62f2bc29dc4523b5e073ab46f34f1a45", img: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Israel's Eisenkot given one week to secure Knesset majority", region: "Israel", time: "9 Dec 2026", summary: "Yashar Party leader Gadi Eisenkot has one week to build a majority in the Knesset and replace Benjamin Netanyahu as prime minister, with a vote not expected before 10 December.", source: "The Indian Express", url: "https://indianexpress.com/article/education/today-news-headlines-for-school-assembly-december-9-2026-pm-modi-swears-to-end-drug-menace-in-punjab-10996418", img: "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Report: 14 US Navy members died by suicide across carrier strike groups", region: "United States", time: "9 Dec 2026", summary: "At least 14 US Navy members reportedly died by suicide and 124 attempted suicide across nine carrier strike groups since the war with Iran began on 28 February, according to a media tally.", source: "The Indian Express", url: "https://indianexpress.com/article/education/today-news-headlines-for-school-assembly-december-9-2026-pm-modi-swears-to-end-drug-menace-in-punjab-10996418", img: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "DR Congo plans to recruit 160,000 soldiers in major military expansion", region: "Africa", time: "9 Dec 2026", summary: "A military planning bill approved by both houses of parliament would more than double the size of the DRC's armed forces, backed by $15.45 billion in defence spending over four years.", source: "Reuters / Times of India", url: "https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-9-2026/liveblog/136571639.cms", img: "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "UN Security Council holds 11th poll on Guterres replacement", region: "United Nations", time: "9 Dec 2026", summary: "The Security Council continued its search for consensus on the next UN secretary-general, with diplomats warning the process could stretch on and face a contested General Assembly vote.", source: "The Jerusalem Post", url: "https://www.jpost.com/international/article-917503", img: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Gaza faces surge in suspected meningitis cases as winter deepens", region: "Gaza", time: "9 Dec 2026", summary: "More than 570 suspected meningitis cases have been reported in Gaza since mid-October, the WHO said, as plummeting temperatures and overcrowded shelters worsen the humanitarian crisis.", source: "UN News / Global Issues", url: "https://www.globalissues.org/news/2026/12/page/1", img: "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Somalia cholera cases jump more than 60% in three weeks", region: "Africa", time: "9 Dec 2026", summary: "The WHO warned that acute watery diarrhoea and suspected cholera cases have surged sharply as El Niño-linked floods contaminate water supplies and deepen a growing health emergency.", source: "UN News / Global Issues", url: "https://www.globalissues.org/news/2026/12/page/1", img: "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "UN refugee agency names 2026 Nansen Award winners", region: "Global", time: "9 Dec 2026", summary: "A Libyan human rights defender and a doctor serving the Thailand-Myanmar border were among five 'extraordinary individuals' honoured with UNHCR's Nansen Refugee Award in Geneva.", source: "UN News / Global Issues", url: "https://www.globalissues.org/news/2026/12/page/1", img: "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Broadcom earnings put AI chip demand in the spotlight", region: "Business / Tech", time: "9 Dec 2026", summary: "Broadcom reported quarterly results with investors focused on custom AI chips, as analysts watch whether customers such as Google, Meta and Anthropic can sustain multi-year infrastructure spending.", source: "Yahoo Finance", url: "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-heads-december-9-221033944.html", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Rivian hosts Autonomy & AI Day to showcase self-driving roadmap", region: "Technology", time: "9 Dec 2026", summary: "The electric vehicle maker presented progress on its autonomous driving platform, electrical architecture and AI systems in a livestreamed event for investors and customers.", source: "Yahoo Finance", url: "https://finance.yahoo.com/technology/ai/articles/media-advisory-rivian-host-autonomy-213000507.html", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "US emergency oil reserve falls to lowest level since 1983", region: "Business / Energy", time: "9 Dec 2026", summary: "The Strategic Petroleum Reserve has dropped to 316.5 million barrels, while analysts estimate a growing share of Gulf oil exports could bypass the Strait of Hormuz in coming years.", source: "WION", url: "https://www.youtube.com/watch?v=CbuAmDK61Tw", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "OECD raises 2026 global growth forecast to 3.2%", region: "Business / World", time: "9 Dec 2026", summary: "The OECD lifted its outlook for the global economy citing resilient AI investment, even as higher oil prices and conflict in the Gulf weigh on trade, shipping and household costs.", source: "Medium / OECD", url: "https://medium.com/newsbusinesses/worlds-economy-faces-threat-of-ai-driven-market-crash-and-fallout-from-middle-east-war-acf7f5323a79", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Philippines unemployment rises to 5.7% as jobless total hits 3.02 million", region: "Asia-Pacific", time: "9 Dec 2026", summary: "The number of jobless Filipinos rose to 3.02 million in October 2026, with the unemployment rate at 5.7%, according to the country's latest labour force data.", source: "GMA News", url: "https://www.facebook.com/gmanews/posts/1822498689921780", img: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Philippines exceeds 2026 investment approvals target", region: "Asia-Pacific", time: "9 Dec 2026", summary: "The Board of Investments approved PHP1.003 trillion in investments as of 24 November, surpassing its full-year target before the end of 2026.", source: "Bernama", url: "https://www.bernama.com/en/news.php?id=2645695", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Indonesia eyes US reciprocal tariff deal by December or January", region: "Asia-Pacific", time: "9 Dec 2026", summary: "Indonesia aims to finalise a reciprocal tariff agreement with the United States by December 2026 or January 2027, its coordinating economic minister said.", source: "Bernama / Antara", url: "https://www.bernama.com/en/news.php?id=2645695", img: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Singapore to lower alcohol limits for drink-driving from March 2027", region: "Asia-Pacific", time: "9 Dec 2026", summary: "Singapore announced tighter drink-driving limits taking effect on 1 March 2027, saying current thresholds leave lives at serious risk.", source: "Bernama / CNA", url: "https://www.bernama.com/en/news.php?id=2645695", img: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "Laos and Myanmar pledge joint action on cross-border crime", region: "Asia-Pacific", time: "9 Dec 2026", summary: "The two neighbours agreed to maintain border stability and step up cooperation against drug and human trafficking, online scams and illegal gambling.", source: "Bernama", url: "https://www.bernama.com/en/news.php?id=2645695", img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&h=506&fit=crop&auto=format&q=70" },
-  { title: "UN condemns attacks on hospitals as US and Russia abstain", region: "United Nations", time: "9 Dec 2026", summary: "The Security Council adopted a resolution demanding an end to attacks on medical facilities in Gaza, Ukraine, Sudan and beyond, with Washington and Moscow abstaining.", source: "WMUR / AP", url: "https://www.wmur.com/article/un-condemns-hospital-attacks-us-russia-abstain/74635572", img: "https://images.unsplash.com/photo-1473186505569-9c61870c11f9?w=900&h=506&fit=crop&auto=format&q=70" },
+  {"title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal", "title_bn": "Nvidia জেনসেন হুয়াংয়ের বেতন $1-এ কমিয়ে দেয় এবং চীনের গুপ্তচর কেলেঙ্কারি সংক্রান্ত অভিযোগের পরে সম্ভাব্য জরিমানার বিষয়ে সতর্ক করে দেয়", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "10 Dec 2026", "summary": "Huang's conduct has led to several investigations into Nvidia's operations.", "summary_bn": "হুয়াংয়ের আচরণের কারণে Nvidia-এর কাজকর্ম নিয়ে বেশ কয়েকটি তদন্ত হয়েছে।", "source": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss", "img": "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Coal billionaire announced as preferred buyer of embattled Whyalla steelworks", "title_bn": "কয়লা শিল্পপতি কোটিপতিকে সমস্যাগ্রস্ত Whyalla স্টিল ওয়ার্কসের পছন্দের ক্রেতা হিসাবে ঘোষণা করা হয়েছে", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "10 Dec 2026", "summary": "Anthony Albanese says he hopes Matt Latimore’s resource firm can help the South Australian plant, and ‘nothing is more important than making steel’ Anthony Albanese has named coal billionaire Matt Latimore as the preferred buyer for the troubled Whyalla steelworks, declaring the deal vital to…", "summary_bn": "অ্যান্থনি আলবেনিজ বলেন যে তিনি আশা করেন যে ম্যাট ল্যাটিমোরের রিসোর্স ফার্মটি দক্ষিণ অস্ট্রেলিয়ার প্ল্যান্টটিকে সাহায্য করতে পারে এবং ‘ইস্পাত তৈরি করার চেয়ে আর কিছুই গুরুত্বপূর্ণ নয়’ অ্যান্থনি আলবেনিজ সমস্যাগ্রস্ত ওয়াইয়ালা ইস্পাত কারখানার জন্য পছন্দের ক্রেতা হিসেবে কয়লা শিল্পপতি ম্যাট ল্যাটিমোরকে বেছে নিয়েছেন এবং ঘোষণা করেছেন যে এই চুক্তিটি…", "source": "The Guardian", "url": "https://www.theguardian.com/business/2026/dec/10/whyalla-steelworks-south-australia-buyer-matt-latimore", "img": "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Australia cyber-attacks live updates: Banks and regulators to hold emergency meeting with cybersecurity agency as PM says ‘no indication’ foreign actor behind hacks", "title_bn": "অস্ট্রেলিয়া সাইবার-হামলা সম্পর্কিত লাইভ আপডেট: প্রধানমন্ত্রী হ্যাকের পিছনে বিদেশি শক্তির ‘কোনও ইঙ্গিত’ নেই বলে জানানোর পর ব্যাঙ্ক এবং নিয়ন্ত্রক সংস্থাগুলি সাইবার নিরাপত্তা সংস্থার সঙ্গে জরুরি বৈঠক করবে", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "10 Dec 2026", "summary": "Woolworths’ website and apps remain offline due to a major security breach, a day after NAB also suffered an online banking outage. Follow live updates Reader callout: tell us your experience with the Woolworths online outage and other cyber-attacks Get our breaking news email , free app or…", "summary_bn": "একটি বড় ধরনের নিরাপত্তা লঙ্ঘনের কারণে উলওয়ার্থসের ওয়েবসাইট এবং অ্যাপগুলি এখনও অফলাইন রয়েছে, আর তার একদিন পরেই NAB-এর অনলাইন ব্যাংকিং পরিষেবাও বিঘ্নিত হয়েছিল। লাইভ আপডেটগুলি অনুসরণ করুন পাঠকদের কাছে আহ্বান: উলওয়ার্থসের অনলাইন পরিষেবা বন্ধ থাকা এবং অন্যান্য সাইবার-হামলা সম্পর্কে আপনার অভিজ্ঞতা আমাদের জানান আমাদের ব্রেকিং নিউজের ইমেল , বিনামূল্যের অ্যাপ বা… পান", "source": "The Guardian", "url": "https://www.theguardian.com/business/live/2026/dec/10/woolworths-outage-live-updates-albanese-says-no-indication-foreign-actor-behind-hacks-as-burke-says-australians-in-new-era-of-cyber-attacks", "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Sexual strangulation targeted in $5.8m plan as Plibersek says people ‘don’t know how dangerous this is’", "title_bn": "প্লিবেরসেকের মতে মানুষ ‘এটা কতটা বিপজ্জনক তা জানে না’ বলে যৌন নিপীড়নের বিরুদ্ধে ৫.৮ মিলিয়ন ডলারের পরিকল্পনা গ্রহণ করা হয়েছে", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "10 Dec 2026", "summary": "Social services minister launches campaign against practice, which is being ‘fed to young people through violent pornography’ Get our breaking news email , free app or daily news podcast The government has launched a multimillion-dollar campaign to raise awareness and protect young people…", "summary_bn": "সামাজিক পরিষেবা মন্ত্রী এই প্রথার বিরুদ্ধে প্রচারাভিযান শুরু করেছেন, যা 'সহিংস পর্নোগ্রাফির মাধ্যমে তরুণদের কাছে পরিবেশন করা হচ্ছে' আমাদের ব্রেকিং নিউজ ইমেল , বিনামূল্যের অ্যাপ বা দৈনিক নিউজ পডকাস্ট পান সরকার সচেতনতা বৃদ্ধি এবং তরুণদের সুরক্ষার জন্য কোটি কোটি ডলারের প্রচারাভিযান শুরু করেছে…", "source": "The Guardian", "url": "https://www.theguardian.com/australia-news/2026/dec/10/sexual-strangulation-targeted-in-54m-plan-as-plibersek-says-people-dont-know-how-dangerous-this-is-ntwnfb", "img": "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Trump’s DoJ claims New York City needs ‘surge’ of national guard officers, citing crime on subway – live", "title_bn": "ট্রাম্পের বিচার বিভাগ দাবি করছে যে নিউ ইয়র্ক সিটির সাবওয়েতে অপরাধের ঘটনা উল্লেখ করে সেখানে ন্যাশনাল গার্ডের অফিসারদের 'সংখ্যা বৃদ্ধি' প্রয়োজন – সরাসরি সম্প্রচার", "region": "United States", "region_bn": "যুক্তরাষ্ট্র", "time": "10 Dec 2026", "summary": "In letter to New York mayor, Todd Blanche scolds Mamdani and claims ‘surge of federal law enforcement resources’ is needed Sign up to the Breaking News US email At 10am ET we’ll bring you the latest from the supreme court, when oral arguments begin in a case that will determine the legality of…", "summary_bn": "নিউ ইয়র্কের মেয়রকে লেখা চিঠিতে টড ব্লাঞ্চ মামদানিকে তিরস্কার করেন এবং দাবি করেন যে 'ফেডারাল আইন প্রয়োগকারী সংস্থার বিপুল পরিমাণ সম্পদের' প্রয়োজন আছে। ব্রেকিং নিউজ ইউএস ইমেলে সাইন আপ করুন। সকাল ১০টা ইস্টার্ন স্ট্যান্ডার্ড টাইমে আমরা আপনাদের সুপ্রিম কোর্টের সর্বশেষ খবর জানাব, যখন একটি মামলার মৌখিক যুক্তিতর্ক শুরু হবে, যা নির্ধারণ করবে…", "source": "The Guardian", "url": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates", "img": "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Hezbollah supporters clash with riot police on ninth day of protests", "title_bn": "প্রতিবাদের নবম দিনে হিজবুল্লাহর সমর্থকরা দাঙ্গা পুলিশের সাথে সংঘর্ষে জড়িয়ে পড়ে", "region": "Middle East", "region_bn": "মধ্যপ্রাচ্য", "time": "10 Dec 2026", "summary": "Hezbollah supporters clashed overnight with riot police near Beirut's Grand Serail, the official HQ of Lebanon's PM.", "summary_bn": "লেবাননের প্রধানমন্ত্রীর অফিসিয়াল সদর দফতর বৈরুতের গ্র্যান্ড সেরাইলের কাছে হিজবুল্লাহর সমর্থকরা রাতের বেলা দাঙ্গা পুলিশের সাথে সংঘর্ষে জড়িয়ে পড়ে।", "source": "Al Jazeera", "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/aje-onl-nf_hezbollah-supporters-clash-with-riot-police-day-9-091226?traffic_source=rss", "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Iran orders national shutdown as fuel shortages and flu cases surge", "title_bn": "জ্বালানি ঘাটতি এবং ফ্লু রোগীর সংখ্যা বৃদ্ধির কারণে ইরান জাতীয় লকডাউনের নির্দেশ দিয়েছে", "region": "Middle East", "region_bn": "মধ্যপ্রাচ্য", "time": "9 Dec 2026", "summary": "Tens of millions of people across Iran observed an impromptu one-day shutdown ordered by the government, which cited the need to conserve fuel and slow a sharp rise in flu cases.", "summary_bn": "ইরান জুড়ে কোটি কোটি মানুষ সরকারের আদেশ অনুযায়ী একটি আকস্মিক এক দিনের লকডাউন পালন করেছেন, যেখানে জ্বালানি সাশ্রয় এবং ফ্লু আক্রান্তের সংখ্যা দ্রুত বৃদ্ধি পাওয়ার গতি কমিয়ে আনার প্রয়োজনীয়তার কথা উল্লেখ করা হয়েছে।", "source": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o", "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "More than 110 flights cancelled in Japan after airport software outage", "title_bn": "জাপানে বিমানবন্দর সফটওয়্যার বিকল হওয়ার পর ১১০টিরও বেশি ফ্লাইট বাতিল করা হয়েছে", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "9 Dec 2026", "summary": "Japan Airlines and ANA cancelled more than 110 flights after an outage at check-in systems used by dozens of airports. Provider Amadeus said its systems were recovering, but carriers warned delays would persist.", "summary_bn": "জাপান এয়ারলাইন্স এবং ANA কয়েক ডজন বিমানবন্দর দ্বারা ব্যবহৃত চেক-ইন সিস্টেমে বিঘ্ন ঘটার পর ১১০টিরও বেশি ফ্লাইট বাতিল করেছে। প্রদানকারী সংস্থা অ্যামাডিয়াস জানিয়েছে যে তাদের সিস্টেমগুলি স্বাভাবিক অবস্থায় ফিরে আসছে, কিন্তু বিমান সংস্থাগুলি সতর্ক করে বলেছে যে বিলম্ব অব্যাহত থাকবে।", "source": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cqkg5p9w8970o", "img": "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Bangladesh dengue cases near 200,000 as hospitals struggle", "title_bn": "হাসপাতালগুলির হিমশিম খাওয়ার মধ্যে বাংলাদেশে ডেঙ্গু রোগীর সংখ্যা প্রায় ২,০০,০০০-এ পৌঁছেছে", "region": "South Asia", "region_bn": "দক্ষিণ এশিয়া", "time": "9 Dec 2026", "summary": "Bangladesh has recorded nearly 200,000 dengue cases and at least 538 deaths this year, with unusual rainfall and record heat extending mosquito breeding beyond the monsoon season.", "summary_bn": "অস্বাভাবিক বৃষ্টিপাত এবং রেকর্ড পরিমাণ তাপমাত্রার কারণে বর্ষাকাল পেরিয়েও মশার বংশবৃদ্ধির অনুকূল পরিবেশ বজায় থাকায়, বাংলাদেশে এ বছর প্রায় 2,00,000 ডেঙ্গু রোগী এবং কমপক্ষে 538 জনের মৃত্যু নথিভুক্ত হয়েছে।", "source": "Al Jazeera", "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/9-12-sv-bangladesh-dengue-outbreak-hospitals-climate-weather", "img": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Putin says Russia will take all of Zaporizhzhia and Donetsk", "title_bn": "পুতিন বলেছেন রাশিয়া জাপোরিঝিয়া এবং দোনেৎস্কের সম্পূর্ণ অংশ দখল করবে", "region": "Europe", "region_bn": "ইউরোপ", "time": "9 Dec 2026", "summary": "President Vladimir Putin told his top general that Russia will take the whole of Ukraine's Zaporizhzhia region in time, as Moscow's forces prepare to storm the city and Kyiv still holds about 8% of Donetsk.", "summary_bn": "প্রেসিডেন্ট ভ্লাদিমির পুতিন তাঁর শীর্ষ জেনারেলকে জানিয়েছেন যে, মস্কোর বাহিনী যখন শহরটি দখলের জন্য আক্রমণ করার প্রস্তুতি নিচ্ছে এবং কিয়েভ এখনও দোনেৎস্কের প্রায় 8% নিয়ন্ত্রণ করছে, তখন রাশিয়া যথাসময়ে ইউক্রেনের পুরো জাপোরিঝিয়া অঞ্চল দখল করবে।", "source": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/9/putin-says-russia-will-take-all-of-zaporizhzhia-donetsk-regions", "img": "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Far-right AfD takes power in a German state for the first time since WWII", "title_bn": "দ্বিতীয় বিশ্বযুদ্ধের পর প্রথমবারের মতো জার্মান রাজ্যে ক্ষমতা দখল করল চরম-ডানপন্থী দল এএফডি", "region": "Europe", "region_bn": "ইউরোপ", "time": "9 Dec 2026", "summary": "Lawmakers in Saxony-Anhalt elected AfD leader Ulrich Siegmund as state premier, the first time the far right has led a regional government in Germany since World War Two. Chancellor Friedrich Merz called it a profound turning point.", "summary_bn": "স্যাক্সনি-আনহাল্টের আইনপ্রণেতারা এএফডি নেতা উলরিখ সিগমন্ডকে রাজ্য প্রধান হিসেবে নির্বাচিত করেছেন, যা দ্বিতীয় বিশ্বযুদ্ধের পর থেকে জার্মানিতে প্রথমবারের মতো চরম ডানপন্থীরা একটি আঞ্চলিক সরকারের নেতৃত্ব দেওয়ার ঘটনা। চ্যান্সেলর ফ্রিডরিখ মের্জ এটিকে একটি গভীর মোড় বলে অভিহিত করেছেন।", "source": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o", "img": "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Spotify to cut about 5% of staff as it reorganises", "title_bn": "Spotify পুনর্গঠনের সময় প্রায় ৫% কর্মী ছাঁটাই করবে", "region": "Business / Tech", "region_bn": "ব্যবসা ও প্রযুক্তি", "time": "9 Dec 2026", "summary": "Spotify said it will cut about 5% of its workforce — roughly 400 jobs — as it reorganises leadership, and warned that a further 250 roles could be affected in 2027.", "summary_bn": "Spotify জানিয়েছে যে তারা তাদের কর্মীবাহিনীর প্রায় 5% — প্রায় 400টি পদ — কমিয়ে দেবে কারণ তারা তাদের নেতৃত্ব পুনর্গঠন করছে এবং সতর্ক করে দিয়েছে যে 2027 সালে আরও 250টি পদ এর দ্বারা প্রভাবিত হতে পারে।", "source": "CNBC", "url": "https://www.cnbc.com/2026/12/09/spotify-layoff-workforce-job-cuts.html", "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Saudi Arabia's Kingdom Tower damaged in suspected Houthi attack", "title_bn": "সৌদি আরবের কিংডম টাওয়ার সন্দেহভাজন হুথি হামলায় ক্ষতিগ্রস্ত হয়েছে", "region": "Middle East", "region_bn": "মধ্যপ্রাচ্য", "time": "9 Dec 2026", "summary": "A missile strike damaged Riyadh's iconic 302-metre Kingdom Tower, a landmark housing a Four Seasons hotel, offices and luxury apartments, in what officials described as a suspected Houthi attack.", "summary_bn": "একটি ক্ষেপণাস্ত্র হামলায় রিয়াদের আইকনিক 302 মিটার উঁচু কিংডম টাওয়ার ক্ষতিগ্রস্ত হয়েছে, যা একটি ল্যান্ডমার্ক যেখানে একটি ফোর সিজনস হোটেল, অফিস এবং বিলাসবহুল অ্যাপার্টমেন্ট রয়েছে, যা কর্মকর্তারা সন্দেহভাজন হুথি হামলা বলে বর্ণনা করেছেন।", "source": "CNN", "url": "https://www.cnn.com/2026/12/08/middleeast/saudi-arabia-kingdom-tower-houthi-attack-intl-hnk", "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Trump orders halt to Ukraine aid and troop pullback in event of shutdown", "title_bn": "শাটডাউনের ক্ষেত্রে ট্রাম্প ইউক্রেনকে সহায়তা বন্ধ এবং সেনা প্রত্যাহারের নির্দেশ দিয়েছেন", "region": "United States / Europe", "region_bn": "যুক্তরাষ্ট্র ও ইউরোপ", "time": "9 Dec 2026", "summary": "The White House signalled that a US government shutdown would trigger an order to halt Ukraine aid and pull troops from Europe, deepening uncertainty for allies ahead of a funding deadline.", "summary_bn": "হোয়াইট হাউস ইঙ্গিত দিয়েছে যে মার্কিন সরকারের অচলাবস্থা (শাটডাউন) ইউক্রেনকে সহায়তা বন্ধ করার এবং ইউরোপ থেকে সেনা সরিয়ে নেওয়ার নির্দেশ জারি করবে, যা অর্থায়নের সময়সীমার আগে মিত্রদের মধ্যে অনিশ্চয়তা আরও বাড়িয়ে তুলবে।", "source": "The Wall Street Journal", "url": "https://www.wsj.com/news/archive/2026/12/09", "img": "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Thailand launches airstrikes on Cambodia as border conflict reignites", "title_bn": "সীমান্ত বিরোধ নতুন করে মাথাচাড়া দিয়ে ওঠায় থাইল্যান্ড কম্বোডিয়ার ওপর বিমান হামলা চালায়", "region": "Southeast Asia", "region_bn": "দক্ষিণ-পূর্ব এশিয়া", "time": "9 Dec 2026", "summary": "Thai fighter jets struck military targets inside Cambodia after deadly border clashes, displacing tens of thousands of civilians and putting a US-brokered truce under severe strain.", "summary_bn": "সীমান্তে প্রাণঘাতী সংঘর্ষের পর থাই যুদ্ধবিমানগুলি কম্বোডিয়ার অভ্যন্তরে সামরিক লক্ষ্যবস্তুতে হামলা চালায়, যার ফলে হাজার হাজার বেসামরিক নাগরিক বাস্তুচ্যুত হয় এবং মার্কিন মধ্যস্থতায় হওয়া যুদ্ধবিরতি তীব্র চাপের মুখে পড়ে।", "source": "AP News", "url": "https://apnews.com/article/thailand-cambodia-airstrike-border-combat-62f2bc29dc4523b5e073ab46f34f1a45", "img": "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Israel's Eisenkot given one week to secure Knesset majority", "title_bn": "ইসরায়েলের আইজেনকোটকে কেনেসেটে সংখ্যাগরিষ্ঠতা নিশ্চিত করতে এক সপ্তাহ সময় দেওয়া হয়েছে", "region": "Israel", "region_bn": "ইসরায়েল", "time": "9 Dec 2026", "summary": "Yashar Party leader Gadi Eisenkot has one week to build a majority in the Knesset and replace Benjamin Netanyahu as prime minister, with a vote not expected before 10 December.", "summary_bn": "ইয়েশার পার্টির নেতা গাদি আইজেনকটের কাছে কেনেসেটে সংখ্যাগরিষ্ঠতা গড়ে তোলার এবং প্রধানমন্ত্রী হিসেবে বেঞ্জামিন নেতানিয়াহুর স্থলাভিষিক্ত হওয়ার জন্য এক সপ্তাহ সময় রয়েছে, যদিও ১০ ডিসেম্বরের আগে ভোট হওয়ার সম্ভাবনা নেই।", "source": "The Indian Express", "url": "https://indianexpress.com/article/education/today-news-headlines-for-school-assembly-december-9-2026-pm-modi-swears-to-end-drug-menace-in-punjab-10996418", "img": "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Report: 14 US Navy members died by suicide across carrier strike groups", "title_bn": "রিপোর্ট: মার্কিন নৌবাহিনীর ১৪ জন সদস্য ক্যারিয়ার স্ট্রাইক গ্রুপের মধ্যে আত্মহত্যা করেছেন", "region": "United States", "region_bn": "যুক্তরাষ্ট্র", "time": "9 Dec 2026", "summary": "At least 14 US Navy members reportedly died by suicide and 124 attempted suicide across nine carrier strike groups since the war with Iran began on 28 February, according to a media tally.", "summary_bn": "একটি মিডিয়া সমীক্ষা অনুসারে, 28শে ফেব্রুয়ারি ইরান-এর সঙ্গে যুদ্ধ শুরু হওয়ার পর থেকে নয়টি ক্যারিয়ার স্ট্রাইক গ্রুপে কমপক্ষে 14 জন মার্কিন নৌবাহিনীর সদস্য আত্মহত্যা করেছেন এবং 124 জন আত্মহত্যার চেষ্টা করেছেন বলে জানা গেছে।", "source": "The Indian Express", "url": "https://indianexpress.com/article/education/today-news-headlines-for-school-assembly-december-9-2026-pm-modi-swears-to-end-drug-menace-in-punjab-10996418", "img": "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "DR Congo plans to recruit 160,000 soldiers in major military expansion", "title_bn": "বৃহৎ সামরিক সম্প্রসারণের জন্য ডিআর কঙ্গো 160,000 সৈন্য নিয়োগের পরিকল্পনা করছে", "region": "Africa", "region_bn": "আফ্রিকা", "time": "9 Dec 2026", "summary": "A military planning bill approved by both houses of parliament would more than double the size of the DRC's armed forces, backed by $15.45 billion in defence spending over four years.", "summary_bn": "সংসদের উভয় কক্ষ দ্বারা অনুমোদিত একটি সামরিক পরিকল্পনা বিল, চার বছরের মধ্যে প্রতিরক্ষা ব্যয়ে $15.45 বিলিয়ন ডলারের সহায়তায়, DRC-এর সশস্ত্র বাহিনীর আকার দ্বিগুণেরও বেশি করে তুলবে।", "source": "Reuters / Times of India", "url": "https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-9-2026/liveblog/136571639.cms", "img": "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "UN Security Council holds 11th poll on Guterres replacement", "title_bn": "জাতিসংঘ নিরাপত্তা পরিষদ গুটেরেসের স্থলাভিষিক্ত হওয়ার জন্য 11তম ভোট গ্রহণ করেছে", "region": "United Nations", "region_bn": "জাতিসংঘ", "time": "9 Dec 2026", "summary": "The Security Council continued its search for consensus on the next UN secretary-general, with diplomats warning the process could stretch on and face a contested General Assembly vote.", "summary_bn": "নিরাপত্তা পরিষদ পরবর্তী জাতিসংঘ মহাসচিবের বিষয়ে ঐকমত্যের সন্ধানে অব্যাহত রেখেছে, যেখানে কূটনীতিকরা সতর্ক করে দিয়েছেন যে এই প্রক্রিয়া দীর্ঘায়িত হতে পারে এবং সাধারণ পরিষদের ভোটে প্রতিদ্বন্দ্বিতার সম্মুখীন হতে পারে।", "source": "The Jerusalem Post", "url": "https://www.jpost.com/international/article-917503", "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Gaza faces surge in suspected meningitis cases as winter deepens", "title_bn": "শীতের তীব্রতা বাড়ার সাথে সাথে গাজায় মেনিনজাইটিসের সন্দেহভাজন রোগীর সংখ্যা দ্রুত বাড়ছে", "region": "Gaza", "region_bn": "গাজা", "time": "9 Dec 2026", "summary": "More than 570 suspected meningitis cases have been reported in Gaza since mid-October, the WHO said, as plummeting temperatures and overcrowded shelters worsen the humanitarian crisis.", "summary_bn": "অক্টোবরের মাঝামাঝি থেকে গাজায় 570টিরও বেশি মেনিনজাইটিসের সন্দেহজনক মামলার খবর পাওয়া গেছে, WHO জানিয়েছে, কারণ তাপমাত্রা দ্রুত কমে যাওয়া এবং আশ্রয়কেন্দ্রগুলিতে অত্যধিক ভিড় মানবিক সংকটকে আরও তীব্র করে তুলেছে।", "source": "UN News / Global Issues", "url": "https://www.globalissues.org/news/2026/12/page/1", "img": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Somalia cholera cases jump more than 60% in three weeks", "title_bn": "সোমালিয়ায় কলেরা রোগীর সংখ্যা তিন সপ্তাহে 60% -এরও বেশি বেড়েছে", "region": "Africa", "region_bn": "আফ্রিকা", "time": "9 Dec 2026", "summary": "The WHO warned that acute watery diarrhoea and suspected cholera cases have surged sharply as El Niño-linked floods contaminate water supplies and deepen a growing health emergency.", "summary_bn": "বিশ্ব স্বাস্থ্য সংস্থা (WHO) সতর্ক করে বলেছে যে এল নিনো-সংশ্লিষ্ট বন্যার কারণে জলের সরবরাহ দূষিত হওয়ায় এবং ক্রমবর্ধমান স্বাস্থ্য সংক্রান্ত জরুরি পরিস্থিতি আরও গভীর হওয়ায় তীব্র জলবৎ ডায়রিয়া এবং কলেরা সন্দেহের ঘটনা তীব্রভাবে বেড়ে গেছে।", "source": "UN News / Global Issues", "url": "https://www.globalissues.org/news/2026/12/page/1", "img": "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "UN refugee agency names 2026 Nansen Award winners", "title_bn": "জাতিসংঘের শরণার্থী সংস্থা 2026 সালের ন্যানসেন পুরস্কার বিজয়ীদের নাম ঘোষণা করেছে", "region": "Global", "region_bn": "বৈশ্বিক", "time": "9 Dec 2026", "summary": "A Libyan human rights defender and a doctor serving the Thailand-Myanmar border were among five 'extraordinary individuals' honoured with UNHCR's Nansen Refugee Award in Geneva.", "summary_bn": "লিবিয়ার একজন মানবাধিকার কর্মী এবং থাইল্যান্ড-মিয়ানমার সীমান্তে কর্মরত একজন চিকিৎসকসহ পাঁচজন 'অসাধারণ ব্যক্তিকে' জেনেভায় UNHCR-এর ন্যানসেন উদ্বাস্তু পুরস্কারে সম্মানিত করা হয়েছে।", "source": "UN News / Global Issues", "url": "https://www.globalissues.org/news/2026/12/page/1", "img": "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Broadcom earnings put AI chip demand in the spotlight", "title_bn": "Broadcom-এর আয় AI চিপের চাহিদা নিয়ে আলোচনায় এসেছে", "region": "Business / Tech", "region_bn": "ব্যবসা ও প্রযুক্তি", "time": "9 Dec 2026", "summary": "Broadcom reported quarterly results with investors focused on custom AI chips, as analysts watch whether customers such as Google, Meta and Anthropic can sustain multi-year infrastructure spending.", "summary_bn": "Broadcom ত্রৈমাসিক ফলাফল রিপোর্ট করেছে যেখানে বিনিয়োগকারীরা কাস্টম AI চিপের উপর মনোনিবেশ করেছেন, কারণ বিশ্লেষকরা লক্ষ্য করছেন যে Google, Meta এবং Anthropic-এর মতো গ্রাহকরা বহু-বছরের অবকাঠামো ব্যয় বজায় রাখতে পারবেন কি না।", "source": "Yahoo Finance", "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-heads-december-9-221033944.html", "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Rivian hosts Autonomy & AI Day to showcase self-driving roadmap", "title_bn": "রিভিয়ান স্ব-চালিত গাড়ির রোডম্যাপ প্রদর্শন করতে অটোণমি অ্যান্ড এআই ডে আয়োজন করেছে", "region": "Technology", "region_bn": "প্রযুক্তি", "time": "9 Dec 2026", "summary": "The electric vehicle maker presented progress on its autonomous driving platform, electrical architecture and AI systems in a livestreamed event for investors and customers.", "summary_bn": "বৈদ্যুতিক গাড়ির প্রস্তুতকারক সংস্থাটি বিনিয়োগকারী এবং গ্রাহকদের জন্য একটি লাইভ-স্ট্রিম করা ইভেন্টে তার স্বচালিত ড্রাইভিং প্ল্যাটফর্ম, বৈদ্যুতিক স্থাপত্য এবং AI সিস্টেমের অগ্রগতি উপস্থাপন করেছে।", "source": "Yahoo Finance", "url": "https://finance.yahoo.com/technology/ai/articles/media-advisory-rivian-host-autonomy-213000507.html", "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "US emergency oil reserve falls to lowest level since 1983", "title_bn": "মার্কিন যুক্তরাষ্ট্রের জরুরি তেল মজুত ১৯৮৩ সালের পর থেকে সর্বনিম্ন স্তরে নেমে এসেছে", "region": "Business / Energy", "region_bn": "ব্যবসা ও জ্বালানি", "time": "9 Dec 2026", "summary": "The Strategic Petroleum Reserve has dropped to 316.5 million barrels, while analysts estimate a growing share of Gulf oil exports could bypass the Strait of Hormuz in coming years.", "summary_bn": "কৌশলগত পেট্রোলিয়াম রিজার্ভ কমে 316.5 মিলিয়ন ব্যারেলে নেমে এসেছে, যদিও বিশ্লেষকরা অনুমান করছেন যে আগামী বছরগুলিতে উপসাগরীয় অঞ্চলের তেল রপ্তানির ক্রমবর্ধমান অংশ হরমুজ প্রণালী এড়িয়ে যেতে পারে।", "source": "WION", "url": "https://www.youtube.com/watch?v=CbuAmDK61Tw", "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "OECD raises 2026 global growth forecast to 3.2%", "title_bn": "OECD ২০২৬ সালের বৈশ্বিক প্রবৃদ্ধির পূর্বাভাস ৩.২% -এ উন্নীত করেছে", "region": "Business / World", "region_bn": "ব্যবসা ও বিশ্ব", "time": "9 Dec 2026", "summary": "The OECD lifted its outlook for the global economy citing resilient AI investment, even as higher oil prices and conflict in the Gulf weigh on trade, shipping and household costs.", "summary_bn": "ওইসিডি (OECD) স্থিতিশীল AI বিনিয়োগের কথা উল্লেখ করে বিশ্ব অর্থনীতির জন্য তার দৃষ্টিভঙ্গি উন্নত করেছে, যদিও উচ্চতর তেলের দাম এবং উপসাগরীয় অঞ্চলের সংঘাত বাণিজ্য, জাহাজ চলাচল এবং পরিবারের ব্যয়কে প্রভাবিত করছে।", "source": "Medium / OECD", "url": "https://medium.com/newsbusinesses/worlds-economy-faces-threat-of-ai-driven-market-crash-and-fallout-from-middle-east-war-acf7f5323a79", "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Philippines unemployment rises to 5.7% as jobless total hits 3.02 million", "title_bn": "ফিলিপাইনে বেকারত্বের হার বেড়ে ৫.৭% এবং বেকার সংখ্যা বেড়ে দাঁড়িয়েছে ৩০.২ লক্ষ", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "9 Dec 2026", "summary": "The number of jobless Filipinos rose to 3.02 million in October 2026, with the unemployment rate at 5.7%, according to the country's latest labour force data.", "summary_bn": "দেশের সর্বশেষ শ্রমশক্তি সংক্রান্ত তথ্যানুযায়ী, ২০২৩ সালের অক্টোবর মাসে বেকার ফিলিপিনোদের সংখ্যা বেড়ে দাঁড়িয়েছে ৩.০২ মিলিয়নে, বেকারত্বের হার ৫.৭%।", "source": "GMA News", "url": "https://www.facebook.com/gmanews/posts/1822498689921780", "img": "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Philippines exceeds 2026 investment approvals target", "title_bn": "ফিলিপাইন ২০২৬ সালের বিনিয়োগ অনুমোদনের লক্ষ্যমাত্রা ছাড়িয়ে গেছে", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "9 Dec 2026", "summary": "The Board of Investments approved PHP1.003 trillion in investments as of 24 November, surpassing its full-year target before the end of 2026.", "summary_bn": "বিনিয়োগ বোর্ড 24 নভেম্বর পর্যন্ত 1.003 ট্রিলিয়ন ফিলিপিনো পেসোর বিনিয়োগ অনুমোদন করেছে, যা 2026 সালের শেষের আগেই এর পুরো বছরের লক্ষ্যমাত্রা ছাড়িয়ে গেছে।", "source": "Bernama", "url": "https://www.bernama.com/en/news.php?id=2645695", "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Indonesia eyes US reciprocal tariff deal by December or January", "title_bn": "ইন্দোনেশিয়া ডিসেম্বর বা জানুয়ারির মধ্যে মার্কিন যুক্তরাষ্ট্রের সাথে পারস্পরিক শুল্ক চুক্তি চাইছে", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "9 Dec 2026", "summary": "Indonesia aims to finalise a reciprocal tariff agreement with the United States by December 2026 or January 2027, its coordinating economic minister said.", "summary_bn": "ইন্দোনেশিয়ার সমন্বয়কারী অর্থনৈতিক মন্ত্রী বলেছেন, ইন্দোনেশিয়া ২০২৩ সালের ডিসেম্বর বা ২০২৭ সালের জানুয়ারির মধ্যে মার্কিন যুক্তরাষ্ট্রের সাথে একটি পারস্পরিক শুল্ক চুক্তি চূড়ান্ত করার লক্ষ্য নিয়েছে।", "source": "Bernama / Antara", "url": "https://www.bernama.com/en/news.php?id=2645695", "img": "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Singapore to lower alcohol limits for drink-driving from March 2027", "title_bn": "সিঙ্গাপুর ২০২৩ সালের মার্চ মাস থেকে মদ্যপ অবস্থায় গাড়ি চালানোর জন্য অ্যালকোহলের সীমা কমাবে", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "9 Dec 2026", "summary": "Singapore announced tighter drink-driving limits taking effect on 1 March 2027, saying current thresholds leave lives at serious risk.", "summary_bn": "সিঙ্গাপুর ১ মার্চ ২০২৭ থেকে কঠোর মদ্যপান করে গাড়ি চালানোর সীমা কার্যকর হওয়ার ঘোষণা দিয়েছে, যেখানে বলা হয়েছে যে বর্তমান সীমাগুলি জীবনের জন্য গুরুতর ঝুঁকি তৈরি করে।", "source": "Bernama / CNA", "url": "https://www.bernama.com/en/news.php?id=2645695", "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "Laos and Myanmar pledge joint action on cross-border crime", "title_bn": "লাওস এবং মায়ানমার আন্তঃসীমান্ত অপরাধের বিরুদ্ধে যৌথ পদক্ষেপ নেওয়ার প্রতিশ্রুতি দিয়েছে", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "9 Dec 2026", "summary": "The two neighbours agreed to maintain border stability and step up cooperation against drug and human trafficking, online scams and illegal gambling.", "summary_bn": "দুই প্রতিবেশী দেশ সীমান্ত স্থিতিশীলতা বজায় রাখতে এবং মাদক ও মানব পাচার, অনলাইন প্রতারণা এবং অবৈধ জুয়ার বিরুদ্ধে সহযোগিতা জোরদার করতে সম্মত হয়েছে।", "source": "Bernama", "url": "https://www.bernama.com/en/news.php?id=2645695", "img": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "UN condemns attacks on hospitals as US and Russia abstain", "title_bn": "মার্কিন যুক্তরাষ্ট্র এবং রাশিয়া ভোটদানে বিরত থাকায় জাতিসংঘ হাসপাতালগুলির উপর হওয়া আক্রমণগুলির নিন্দা জানায়", "region": "United Nations", "region_bn": "জাতিসংঘ", "time": "9 Dec 2026", "summary": "The Security Council adopted a resolution demanding an end to attacks on medical facilities in Gaza, Ukraine, Sudan and beyond, with Washington and Moscow abstaining.", "summary_bn": "নিরাপত্তা পরিষদ একটি প্রস্তাব গ্রহণ করেছে যাতে গাজা, ইউক্রেন, সুদান এবং অন্যান্য স্থানে চিকিৎসা কেন্দ্রগুলিতে হামলার অবসান দাবি করা হয়েছে, যেখানে ওয়াশিংটন এবং মস্কো ভোটদানে বিরত থেকেছে।", "source": "WMUR / AP", "url": "https://www.wmur.com/article/un-condemns-hospital-attacks-us-russia-abstain/74635572", "img": "https://images.unsplash.com/photo-1473186505569-9c61870c11f9?w=900&h=506&fit=crop&auto=format&q=70"},
 ];
+/* NEWS_DATA_END */
 
 const app = document.getElementById("app");
 const themeBtn = document.getElementById("themeBtn");
@@ -425,40 +438,225 @@ function fitAdFrames(){
 }
 window.addEventListener("resize", function(){ requestAnimationFrame(fitAdFrames); });
 
+/* ---------------------------------------------------------------- i18n */
+const I18N = {
+  en: {
+    navHome: "Home", navNews: "News", navAbout: "About",
+    ad: "Advertisement",
+    eyebrow: "International news daily",
+    h1a: "World news,", h1b: "clear and daily.",
+    lede: "Aura News brings you a daily roundup of the most important international headlines, summarised in plain language with a link to the original source.",
+    roundup: "Daily roundup",
+    newsH2: "International News",
+    updated: "Updated:",
+    aboutH2: "About",
+    aboutBody: "Aura News is an independent news digest. Every day we collect the international headlines that matter, summarise them clearly, and link to the original reporting so readers can check the source for themselves.",
+    coverage: "Coverage:",
+    coverageList: "<b>World News</b> · <b>Politics</b> · <b>Business</b> · <b>Technology</b> · <b>Culture</b>",
+    hello: "Say hello:",
+    source: "Source:",
+    sponsored: "Sponsored",
+    sponsorOffer: "Today's recommended offer",
+    opensTab: "Opens in a new tab →",
+    offerTag: "Sponsored",
+    offerTitle: "A handpicked offer for you",
+    offerText: "Take a quick look at today's recommended offer. It opens in a new tab — your reading stays right here.",
+    offerCta: "See today's offer →",
+    offerSkip: "No thanks, keep reading",
+    footer: "© 2026 Aura News",
+    footerMade: "Made with love and a little ink"
+  },
+  bn: {
+    navHome: "হোম", navNews: "সংবাদ", navAbout: "সম্পর্কে",
+    ad: "বিজ্ঞাপন",
+    eyebrow: "প্রতিদিনের আন্তর্জাতিক সংবাদ",
+    h1a: "বিশ্বের খবর,", h1b: "সহজ ও নির্ভরযোগ্য।",
+    lede: "আউরা নিউজ প্রতিদিনের গুরুত্বপূর্ণ আন্তর্জাতিক শিরোনাম এক জায়গায় নিয়ে আসে — সহজ ভাষায় সারাংশ, সঙ্গে মূল রিপোর্টের লিংক।",
+    roundup: "দৈনিক সংকলন",
+    newsH2: "আন্তর্জাতিক সংবাদ",
+    updated: "হালনাগাদ:",
+    aboutH2: "আমাদের সম্পর্কে",
+    aboutBody: "আউরা নিউজ একটি স্বাধীন সংবাদ সংকলন। প্রতিদিন আমরা গুরুত্বপূর্ণ আন্তর্জাতিক খবর বেছে নিই, সংক্ষেপে পরিষ্কারভাবে লিখি এবং মূল রিপোর্টের লিংক দিই — যাতে পাঠক নিজেই সূত্র যাচাই করতে পারেন।",
+    coverage: "কভারেজ:",
+    coverageList: "<b>বিশ্ব সংবাদ</b> · <b>রাজনীতি</b> · <b>ব্যবসা</b> · <b>প্রযুক্তি</b> · <b>সংস্কৃতি</b>",
+    hello: "যোগাযোগ:",
+    source: "সূত্র:",
+    sponsored: "স্পনসর্ড",
+    sponsorOffer: "আজকের বাছাই করা অফার",
+    opensTab: "নতুন ট্যাবে খুলবে →",
+    offerTag: "স্পনসর্ড",
+    offerTitle: "আপনার জন্য বাছাই করা একটি অফার",
+    offerText: "আজকের প্রস্তাবিত অফারটি একবার দেখুন। এটি নতুন ট্যাবে খুলবে — আপনার পড়া এখানেই থাকবে।",
+    offerCta: "আজকের অফার দেখুন →",
+    offerSkip: "দরকার নেই, পড়া চালিয়ে যাই",
+    footer: "© ২০২৬ আউরা নিউজ",
+    footerMade: "ভালোবাসা ও একটু কালিতে তৈরি"
+  }
+};
+
+const state = { lang: "en" };
+try {
+  const saved = localStorage.getItem("auranews-lang");
+  if (saved === "bn" || saved === "en") state.lang = saved;
+} catch (e) {}
+
+function t(key){
+  const dict = I18N[state.lang] || I18N.en;
+  return dict[key] !== undefined ? dict[key] : (I18N.en[key] || "");
+}
+
+function loc(n){
+  return state.lang === "bn"
+    ? { title: n.title_bn || n.title, summary: n.summary_bn || n.summary, region: n.region_bn || n.region }
+    : { title: n.title, summary: n.summary, region: n.region };
+}
+
+const BN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+function bnNum(v){ return String(v).replace(/\d/g, d => BN_DIGITS[+d]); }
+
+function fmtDate(iso){
+  if (!iso) return "";
+  const d = new Date(iso + "T12:00:00");
+  if (isNaN(d.getTime())) return iso;
+  if (state.lang === "bn"){
+    return bnNum(d.getDate()) + " " + BN_MONTHS[d.getMonth()] + " " + bnNum(d.getFullYear());
+  }
+  return d.getDate() + " " + d.toLocaleString("en-GB", { month: "long" }) + " " + d.getFullYear();
+}
+
+const BN_SHORT = {Jan:"জানু",Feb:"ফেব",Mar:"মার্চ",Apr:"এপ্রিল",May:"মে",Jun:"জুন",Jul:"জুলাই",Aug:"আগ",Sep:"সেপ্ট",Oct:"অক্টো",Nov:"নভে",Dec:"ডিসে"};
+function fmtCardTime(str){
+  if (!str) return "";
+  if (state.lang !== "bn") return str;
+  return bnNum(str).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, m => BN_SHORT[m]);
+}
+
+function paintUpdated(){
+  const el = document.getElementById("updatedAt");
+  if (el) el.textContent = fmtDate(el.dataset.iso);
+}
+
+function applyLang(){
+  document.documentElement.lang = state.lang === "bn" ? "bn" : "en";
+  const btn = document.getElementById("langBtn");
+  if (btn){
+    btn.textContent = state.lang === "bn" ? "EN" : "বাংলা";
+    btn.setAttribute("aria-label", state.lang === "bn" ? "Switch to English" : "Switch to Bengali");
+  }
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    const v = t(el.dataset.i18n);
+    if (v) el.textContent = v;
+  });
+}
+
+function applyLangToPage(){
+  /* texts rendered by homeHTML() are refreshed in place so ads are
+     not reloaded and the reader keeps their scroll position */
+  const hero = document.querySelector(".hero");
+  if (hero){
+    const eye = hero.querySelector(".eyebrow");
+    if (eye) eye.textContent = t("eyebrow");
+    const h1 = hero.querySelector("h1");
+    if (h1) h1.innerHTML = t("h1a") + "<br><span>" + t("h1b") + "</span>";
+    const lede = hero.querySelector(".lede");
+    if (lede) lede.textContent = t("lede");
+  }
+
+  const head = document.querySelector(".section-head");
+  if (head){
+    const eye = head.querySelector(".eyebrow");
+    if (eye) eye.textContent = t("roundup");
+    const h2 = head.querySelector("h2");
+    if (h2) h2.textContent = t("newsH2");
+    const note = head.querySelector(".updated-note > span");
+    if (note) note.textContent = t("updated");
+  }
+
+  document.querySelectorAll(".news-card").forEach(function(card, i){
+    const n = news[i];
+    if (!n) return;
+    const v = loc(n);
+    const safe = v.title.replace(/"/g, "&quot;");
+    const media = card.querySelector(".news-media");
+    const img = card.querySelector(".news-media img");
+    if (media) media.setAttribute("aria-label", safe);
+    if (img) img.setAttribute("alt", safe);
+    const kicker = card.querySelector(".news-kicker");
+    if (kicker) kicker.textContent = v.region;
+    const time = card.querySelector(".news-time");
+    if (time) time.textContent = fmtCardTime(n.time);
+    const title = card.querySelector("h3 a");
+    if (title) title.textContent = v.title;
+    const summary = card.querySelector(":scope > p:not(.news-source)");
+    if (summary) summary.textContent = v.summary;
+    const source = card.querySelector(".news-source");
+    if (source) source.innerHTML = t("source") + ' <a href="' + n.url + '" target="_blank" rel="noopener noreferrer">' + n.source + "</a>";
+  });
+
+  const sponsor = document.querySelector(".side-sponsor");
+  if (sponsor){
+    const note = sponsor.querySelector(".sponsor-note");
+    if (note) note.textContent = t("sponsored");
+    const strong = sponsor.querySelector("strong");
+    if (strong) strong.textContent = t("sponsorOffer");
+    const span = sponsor.querySelector("span");
+    if (span) span.textContent = t("opensTab");
+  }
+
+  const about = document.querySelector(".about-inner");
+  if (about){
+    const h2 = about.querySelector("h2");
+    if (h2) h2.textContent = t("aboutH2");
+    const body = about.querySelector("div > p");
+    if (body) body.textContent = t("aboutBody");
+    const sigs = about.querySelectorAll(".sig");
+    if (sigs[0]) sigs[0].innerHTML = t("coverage") + " " + t("coverageList");
+    if (sigs[1]) sigs[1].innerHTML = t("hello") + ' <a href="mailto:bayejidislam2010@gmail.com">bayejidislam2010@gmail.com</a>';
+  }
+
+  document.title = state.lang === "bn"
+    ? "আউরা নিউজ — প্রতিদিনের আন্তর্জাতিক খবর"
+    : "Aura News — International News Daily";
+  paintUpdated();
+}
+
 function newsCard(n, i){
+  const v = loc(n);
+  const safe = v.title.replace(/"/g, "&quot;");
   return '<article class="news-card">' +
-    '<a class="news-media" href="' + n.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + n.title.replace(/"/g,'&quot;') + '">' +
-      '<img src="' + n.img + '" alt="' + n.title.replace(/"/g,'&quot;') + '" loading="lazy">' +
+    '<a class="news-media" href="' + n.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + safe + '">' +
+      '<img src="' + n.img + '" alt="' + safe + '" loading="lazy">' +
     '</a>' +
     '<div class="news-top">' +
-      '<p class="news-kicker">' + n.region + '</p>' +
-      '<span class="news-time">' + n.time + '</span>' +
+      '<p class="news-kicker">' + v.region + '</p>' +
+      '<span class="news-time">' + fmtCardTime(n.time) + '</span>' +
     '</div>' +
-    '<h3><a href="' + n.url + '" target="_blank" rel="noopener noreferrer">' + n.title + '</a></h3>' +
-    '<p>' + n.summary + '</p>' +
-    '<p class="news-source">Source: <a href="' + n.url + '" target="_blank" rel="noopener noreferrer">' + n.source + '</a></p>' +
+    '<h3><a href="' + n.url + '" target="_blank" rel="noopener noreferrer">' + v.title + '</a></h3>' +
+    '<p>' + v.summary + '</p>' +
+    '<p class="news-source">' + t('source') + ' <a href="' + n.url + '" target="_blank" rel="noopener noreferrer">' + n.source + '</a></p>' +
   '</article>';
 }
 
 function homeHTML(){
   return '' +
   '<section class="hero">' +
-    '<p class="eyebrow">International news daily</p>' +
-    '<h1>World news,<br><span>clear and daily.</span></h1>' +
-    '<p class="lede">Aura News brings you a daily roundup of the most important international headlines, summarised in plain language with a link to the original source.</p>' +
+    '<p class="eyebrow">' + t('eyebrow') + '</p>' +
+    '<h1>' + t('h1a') + '<br><span>' + t('h1b') + '</span></h1>' +
+    '<p class="lede">' + t('lede') + '</p>' +
   '</section>' +
   /* ===== ADSTERRA: TOP BANNER — 468x60 ===== */
-  '<div class="banner-slot" aria-label="Advertisement">' +
-    '<p class="ad-label">Advertisement</p>' +
+  '<div class="banner-slot" aria-label="' + t('ad') + '">' +
+    '<p class="ad-label">' + t('ad') + '</p>' +
     '<div class="banner-ad ad-mount" data-key="' + adUnits.banner.key + '" data-w="' + adUnits.banner.w + '" data-h="' + adUnits.banner.h + '"></div>' +
   '</div>' +
   '<section class="posts" id="news">' +
     '<div class="section-head">' +
       '<div>' +
-        '<p class="eyebrow" style="margin-bottom:10px">Daily roundup</p>' +
-        '<h2>International News</h2>' +
+        '<p class="eyebrow" style="margin-bottom:10px">' + t('roundup') + '</p>' +
+        '<h2>' + t('newsH2') + '</h2>' +
       '</div>' +
-      '<p class="updated-note">Updated: 9 December 2026</p>' +
+      '<p class="updated-note"><span>' + t('updated') + '</span> <span id="updatedAt" data-iso="2026-12-10"></span></p>' +
     '</div>' +
     '<div class="news-layout">' +
       '<div class="news-main">' +
@@ -467,21 +665,21 @@ function homeHTML(){
           var card = newsCard(n,i);
           if (i === Math.floor((news.length - 1) / 2)){
             card += '<div class="news-ad ad-mount" data-key="' + adUnits.rectangle.key + '" data-w="' + adUnits.rectangle.w + '" data-h="' + adUnits.rectangle.h + '">' +
-              '<p class="ad-label">Advertisement</p></div>';
+              '<p class="ad-label">' + t('ad') + '</p></div>';
           }
           return card;
         }).join('') + '</div>' +
       '</div>' +
-      '<aside class="news-side" aria-label="Sponsored">' +
+      '<aside class="news-side" aria-label="' + t('sponsored') + '">' +
         /* ===== ADSTERRA: SIDEBAR (desktop) — paste/change ad units here ===== */
         '<div class="side-ad ad-mount" data-key="8f23269ca73392c04f64d99cc6c3bb8a" data-w="160" data-h="600">' +
-          '<p class="ad-label">Advertisement</p></div>' +
+          '<p class="ad-label">' + t('ad') + '</p></div>' +
         '<div class="side-ad ad-mount" data-key="7257ed6bacacc4f228f1d9f5e369816e" data-w="160" data-h="300">' +
-          '<p class="ad-label">Advertisement</p></div>' +
+          '<p class="ad-label">' + t('ad') + '</p></div>' +
         '<a class="side-sponsor" href="' + adLink(Math.floor(Math.random() * adLinks.length)) + '" target="_blank" rel="nofollow sponsored noopener">' +
-          '<p class="sponsor-note">Sponsored</p>' +
-          '<strong>Today\'s recommended offer</strong>' +
-          '<span>Opens in a new tab →</span>' +
+          '<p class="sponsor-note">' + t('sponsored') + '</p>' +
+          '<strong>' + t('sponsorOffer') + '</strong>' +
+          '<span>' + t('opensTab') + '</span>' +
         '</a>' +
       '</aside>' +
     '</div>' +
@@ -490,20 +688,23 @@ function homeHTML(){
     '<div class="about-inner">' +
       '<img class="avatar" src="favicon.svg" alt="Aura News logo" width="64" height="64">' +
       '<div>' +
-        '<h2>About</h2>' +
-        '<p>Aura News is an independent news digest. Every day we collect the international headlines that matter, summarise them clearly, and link to the original reporting so readers can check the source for themselves.</p>' +
-        '<p class="sig">Coverage: <b>World News</b> · <b>Politics</b> · <b>Business</b> · <b>Technology</b> · <b>Culture</b></p>' +
-        '<p class="sig">Say hello: <a href="mailto:bayejidislam2010@gmail.com">bayejidislam2010@gmail.com</a></p>' +
+        '<h2>' + t('aboutH2') + '</h2>' +
+        '<p>' + t('aboutBody') + '</p>' +
+        '<p class="sig">' + t('coverage') + ' ' + t('coverageList') + '</p>' +
+        '<p class="sig">' + t('hello') + ' <a href="mailto:bayejidislam2010@gmail.com">bayejidislam2010@gmail.com</a></p>' +
       '</div>' +
     '</div>' +
   '</section>';
 }
 
 function renderHome(){
-  document.title = "Aura News — International News Daily";
+  document.title = state.lang === "bn"
+    ? "আউরা নিউজ — প্রতিদিনের আন্তর্জাতিক খবর"
+    : "Aura News — International News Daily";
   document.body.classList.remove("reading");
   window.scrollTo(0, 0);
   app.innerHTML = homeHTML();
+  paintUpdated();
   mountAds(app);
 }
 
@@ -608,6 +809,18 @@ if (offerOverlay){
   const fs = document.getElementById("footSponsor");
   if (fs) fs.href = adLink(Math.floor(Math.random() * adLinks.length));
 })();
+
+/* language switch */
+const langBtn = document.getElementById("langBtn");
+if (langBtn){
+  langBtn.addEventListener("click", function(){
+    state.lang = state.lang === "bn" ? "en" : "bn";
+    try { localStorage.setItem("auranews-lang", state.lang); } catch (e) {}
+    applyLang();
+    applyLangToPage();
+  });
+}
+applyLang();
 
 window.addEventListener("hashchange", route);
 route();
