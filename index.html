@@ -416,11 +416,32 @@ function adFrame(key, w, h){
   return frame;
 }
 
+let adObserver = null;
+
+function mountOneAd(box){
+  if (!box || box.dataset.done) return;
+  box.dataset.done = "1";
+  box.appendChild(adFrame(box.dataset.key, +box.dataset.w, +box.dataset.h));
+}
+
 function mountAds(root){
-  (root || document).querySelectorAll(".ad-mount").forEach(function(box){
+  const scope = root || document;
+  if (!adObserver && "IntersectionObserver" in window){
+    adObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        adObserver.unobserve(en.target);
+        mountOneAd(en.target);
+      });
+    }, { rootMargin: "500px 0px" });
+  }
+  scope.querySelectorAll(".ad-mount").forEach(function(box){
     if (box.dataset.done) return;
-    box.dataset.done = "1";
-    box.appendChild(adFrame(box.dataset.key, +box.dataset.w, +box.dataset.h));
+    if (box.classList.contains("news-ad") && adObserver){
+      adObserver.observe(box);
+    } else {
+      mountOneAd(box);
+    }
   });
   requestAnimationFrame(fitAdFrames);
 }
@@ -668,10 +689,8 @@ function homeHTML(){
         /* ===== ADSTERRA: BETWEEN ARTICLES (in-feed units are injected here) ===== */
         '<div class="news-list">' + news.map(function(n,i){
           var card = newsCard(n,i);
-          if (i === Math.floor((news.length - 1) / 2)){
-            card += '<div class="news-ad ad-mount" data-key="' + adUnits.rectangle.key + '" data-w="' + adUnits.rectangle.w + '" data-h="' + adUnits.rectangle.h + '">' +
-              '<p class="ad-label">' + t('ad') + '</p></div>';
-          }
+          card += '<div class="news-ad ad-mount" data-key="' + adUnits.rectangle.key + '" data-w="' + adUnits.rectangle.w + '" data-h="' + adUnits.rectangle.h + '">' +
+            '<p class="ad-label" data-i18n="ad">' + t('ad') + '</p></div>';
           return card;
         }).join('') + '</div>' +
       '</div>' +
@@ -708,6 +727,7 @@ function renderHome(){
     : "Aura News — International News Daily";
   document.body.classList.remove("reading");
   window.scrollTo(0, 0);
+  if (adObserver) adObserver.disconnect();
   app.innerHTML = homeHTML();
   paintUpdated();
   mountAds(app);
