@@ -1,0 +1,41 @@
+name: Refresh news (BN + EN)
+
+on:
+  schedule:
+    # 02:00 and 14:00 UTC = 08:00 and 20:00 Asia/Dhaka
+    - cron: "0 2,14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch headlines + translate to Bengali
+        run: python3 tools/update_news.py
+
+      - name: Commit and push if something changed
+        run: |
+          git config user.name "Aura News Bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet -- news.json index.html tools/translate_cache.json; then
+            echo "No changes today."
+            exit 0
+          fi
+          git add news.json index.html tools/translate_cache.json
+          git commit -m "Auto-update news: $(TZ=Asia/Dhaka date '+%d %b %Y %H:%M')"
+          git push
