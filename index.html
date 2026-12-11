@@ -197,36 +197,12 @@
   .post-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
   .post-foot .back{margin:0}
   .post-tags span{font-size:.8rem;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:3px 10px}
-  .sponsor-box{margin-top:34px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:center}
-  .sponsor-note{margin:0 0 10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-family:var(--sans)}
-  .sponsor-btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-family:var(--sans);font-size:.95rem;font-weight:600;transition:transform .15s, opacity .15s}
-  .sponsor-btn:hover{transform:translateY(-1px);opacity:.92}
-
   footer.site-foot{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
   footer.site-foot .heart{color:var(--accent)}
 
-  /* offer popup */
-  .offer-overlay{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
-  .offer-overlay.open{display:flex}
-  .offer-card{position:relative;width:100%;max-width:420px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);animation:offerIn .25s ease}
-  @keyframes offerIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-  .offer-close{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer;padding:6px;border-radius:8px}
-  .offer-close:hover{color:var(--text)}
-  .offer-tag{margin:0 0 12px;font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .offer-badge{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--accent);color:#fff}
-  .offer-card h2{font-family:var(--serif);font-size:1.5rem;line-height:1.3;margin:0 0 10px}
-  .offer-card p.offer-text{margin:0 0 20px;color:var(--muted);font-size:.96rem;line-height:1.65}
-  .offer-cta{display:block;width:100%;box-sizing:border-box;background:var(--accent);color:#fff;text-decoration:none;padding:13px 20px;border-radius:999px;font-family:var(--sans);font-size:1rem;font-weight:600;transition:transform .15s,opacity .15s}
-  .offer-cta:hover{transform:translateY(-1px);opacity:.92}
-  .offer-skip{margin:14px 0 0;font-family:var(--sans);font-size:.82rem;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;padding:6px}
-  .offer-skip:hover{color:var(--text)}
-
-  /* ad slot */
-  .ad-slot{margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);text-align:center}
-  .ad-row{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap}
+  /* per-news ad box (one ad after each news card) */
   .news-ad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 12px;min-height:70px}
   .ad-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-  .ad{text-align:center;overflow:hidden}
   @media (max-width:560px){
     .head-inner{padding:10px 0;gap:8px}
     .brand{font-size:0;gap:0}
@@ -268,24 +244,12 @@
 
 
 
-<div class="offer-overlay" id="offerOverlay" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
-  <div class="offer-card">
-    <button class="offer-close" id="offerClose" type="button" aria-label="Close offer">&times;</button>
-    <div class="offer-badge" aria-hidden="true">✦</div>
-    <p class="offer-tag" data-i18n="offerTag">Sponsored</p>
-    <h2 id="offerTitle" data-i18n="offerTitle">A handpicked offer for you</h2>
-    <p class="offer-text" data-i18n="offerText">Take a quick look at today's recommended offer. It opens in a new tab — your reading stays right here.</p>
-    <a class="offer-cta" id="offerCta" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" target="_blank" rel="nofollow sponsored noopener" data-i18n="offerCta">See today's offer →</a>
-    <p><button class="offer-skip" id="offerSkip" type="button" data-i18n="offerSkip">No thanks, keep reading</button></p>
-  </div>
-</div>
-
-<footer class="wrap site-foot"><span data-i18n="footer">© 2026 Aura News</span> · <span data-i18n="footerMade">Made with love and a little ink</span> <span class="heart">♥</span> · <a id="footSponsor" href="https://arwf.org/4/08049da3d9423cd9c447b61027d720f2" rel="nofollow sponsored noopener" target="_blank" data-i18n="sponsored">Sponsored</a></footer>
+<footer class="wrap site-foot"><span data-i18n="footer">© 2026 Aura News</span> · <span data-i18n="footerMade">Made with love and a little ink</span> <span class="heart">♥</span></footer>
 
 <script>
 /* NEWS_DATA_START */
 const news = [
-  {"title": "আইজেনকটের নেতৃত্বে ইসরায়েলের পররাষ্ট্রনীতি কতটা বদলাতে পারে", "title_bn": "আইজেনকটের নেতৃত্বে ইসরায়েলের পররাষ্ট্রনীতি কতটা বদলাতে পারে", "region": "World", "region_bn": "বিশ্ব", "time": "11 Dec 2026", "summary": "আইজেনকটের জোট ইসরায়েলের ইতিহাসে সবচেয়ে বৈচিত্র্যপূর্ণ। তবে তাঁর কর্মসূচির গুরুত্বপূর্ণ কয়েকটি বিষয় নিয়ে জোটের মধ্যে মতভেদ রয়েছে।", "summary_bn": "আইজেনকটের জোট ইসরায়েলের ইতিহাসে সবচেয়ে বৈচিত্র্যপূর্ণ। তবে তাঁর কর্মসূচির গুরুত্বপূর্ণ কয়েকটি বিষয় নিয়ে জোটের মধ্যে মতভেদ রয়েছে।", "source": "Prothom Alo", "url": "https://www.prothomalo.com/world/middle-east/ipkx56bkwp", "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70"},
+  {"title": "How much Israel's foreign policy can change under Eisenkot's leadership", "title_bn": "আইজেনকটের নেতৃত্বে ইসরায়েলের পররাষ্ট্রনীতি কতটা বদলাতে পারে", "region": "World", "region_bn": "বিশ্ব", "time": "11 Dec 2026", "summary": "Eisenkot's coalition is the most diverse in Israel's history. However, there are disagreements within the coalition regarding several key aspects of his agenda.", "summary_bn": "আইজেনকটের জোট ইসরায়েলের ইতিহাসে সবচেয়ে বৈচিত্র্যপূর্ণ। তবে তাঁর কর্মসূচির গুরুত্বপূর্ণ কয়েকটি বিষয় নিয়ে জোটের মধ্যে মতভেদ রয়েছে।", "source": "Prothom Alo", "url": "https://www.prothomalo.com/world/middle-east/ipkx56bkwp", "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70"},
   {"title": "Gadi Eisenkot replaces Netanyahu as Israel’s new Prime Minister", "title_bn": "Gadi Eisenkot replaces Netanyahu as Israel’s new Prime Minister", "region": "Middle East", "region_bn": "মধ্যপ্রাচ্য", "time": "11 Dec 2026", "summary": "Gadi Eisenkot has succeeded Benjamin Netanyahu as Israel’s new Prime Minister after winning a vote of confidence in the Israeli parliament (Knesset). This marks the beginning of a new coalition… The post Gadi Eisenkot replaces Netanyahu as Israel’s new Prime Minister appeared first on Bangla…", "summary_bn": "Gadi Eisenkot has succeeded Benjamin Netanyahu as Israel’s new Prime Minister after winning a vote of confidence in the Israeli parliament (Knesset). This marks the beginning of a new coalition… The post Gadi Eisenkot replaces Netanyahu as Israel’s new Prime Minister appeared first on Bangla…", "source": "BD24Live", "url": "https://www.bd24live.com/gadi-eisenkot-replaces-netanyahu-as-israels-new-prime-minister/", "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"},
   {"title": "Chinese AI models lose ground as U.S. rivals dominate on performance, overcome cost gap", "title_bn": "মার্কিন প্রতিদ্বন্দ্বীরা কর্মক্ষমতায় আধিপত্য বিস্তার করে, খরচের ব্যবধান কাটিয়ে ওঠার ফলে চীনা AI মডেলগুলি পিছিয়ে পড়ছে", "region": "Business", "region_bn": "ব্যবসা", "time": "11 Dec 2026", "summary": "As of Thursday, no Chinese AI model made the top 10 list on rankings from Artificial Analysis, which runs an industry intelligence benchmark.", "summary_bn": "বৃহস্পতিবার পর্যন্ত, কোনও চীনা AI মডেল Artificial Analysis-এর র‍্যাঙ্কিংয়ের শীর্ষ 10 তালিকায় স্থান পায়নি, যা একটি শিল্প বুদ্ধিমত্তা বেঞ্চমার্ক পরিচালনা করে।", "source": "CNBC", "url": "https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html", "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70"},
   {"title": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China", "title_bn": "Nvidia-এর হুয়াং চীনে চিপ স্থানান্তর রোধে নতুন সুরক্ষা ব্যবস্থার ঘোষণা দিয়েছেন", "region": "Asia-Pacific", "region_bn": "এশিয়া-প্যাসিফিক", "time": "11 Dec 2026", "summary": "Jensen Huang's third appearance before US Congress receives cool reaction from lawmakers.", "summary_bn": "মার্কিন কংগ্রেসের সামনে জেনসেন হুয়াং-এর তৃতীয় উপস্থিতিতে আইনপ্রণেতাদের কাছ থেকে শীতল প্রতিক্রিয়া পাওয়া যায়।", "source": "Al Jazeera", "url": "https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china?traffic_source=rss", "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=506&fit=crop&auto=format&q=70"},
@@ -363,20 +327,9 @@ const news = [
 const app = document.getElementById("app");
 const themeBtn = document.getElementById("themeBtn");
 
-const adLinks = [
-  "https://arwf.org/4/08049da3d9423cd9c447b61027d720f2",
-  "https://asiafilm.org/4/862c5d4f17bd461db858feba8d4d2ed7",
-  "https://auctionr.org/4/b527630a776743a9c372dde553ff1d0b",
-  "https://asiafilm.org/4/51e86e2fd28cfbd1618e9f777f23f6f3",
-  "https://asiafilm.org/4/89aeddf8bc812aafe0a11b1fe8b0eede",
-  "https://auctionr.org/4/26cf1f420acb50aa65faafb6906f07e1"
-];
-function adLink(i){ return adLinks[i % adLinks.length]; }
-
 /* in-feed ad units (mounted inside isolated iframes so scripts run safely) */
 const adUnits = {
-  rectangle: { key: "53b45c9ca09375fa8b8b62ac153312cf", w: 300, h: 250 },
-  banner:    { key: "0ce5f412eb5081b2217efd8df021ce34", w: 468, h: 60 }
+  rectangle: { key: "53b45c9ca09375fa8b8b62ac153312cf", w: 300, h: 250 }
 };
 
 function adFrame(key, w, h){
@@ -423,26 +376,7 @@ function mountAds(root){
       mountOneAd(box);
     }
   });
-  requestAnimationFrame(fitAdFrames);
 }
-
-/* scale fixed-size banners down on narrow screens so nothing overflows */
-function fitAdFrames(){
-  document.querySelectorAll(".banner-ad").forEach(function(box){
-    const f = box.querySelector("iframe");
-    if (!f) return;
-    const w = +box.dataset.w || f.width;
-    const h = +box.dataset.h || f.height;
-    const avail = (box.parentElement ? box.parentElement.clientWidth : box.clientWidth) || w;
-    const scale = Math.min(1, avail / w);
-    f.style.width = w + "px";
-    f.style.height = h + "px";
-    f.style.transformOrigin = "top center";
-    f.style.transform = scale < 1 ? "scale(" + scale + ")" : "none";
-    box.style.height = (h * scale) + "px";
-  });
-}
-window.addEventListener("resize", function(){ requestAnimationFrame(fitAdFrames); });
 
 /* ---------------------------------------------------------------- i18n */
 const I18N = {
@@ -461,14 +395,6 @@ const I18N = {
     coverageList: "<b>World News</b> · <b>Politics</b> · <b>Business</b> · <b>Technology</b> · <b>Culture</b>",
     hello: "Say hello:",
     source: "Source:",
-    sponsored: "Sponsored",
-    sponsorOffer: "Today's recommended offer",
-    opensTab: "Opens in a new tab →",
-    offerTag: "Sponsored",
-    offerTitle: "A handpicked offer for you",
-    offerText: "Take a quick look at today's recommended offer. It opens in a new tab — your reading stays right here.",
-    offerCta: "See today's offer →",
-    offerSkip: "No thanks, keep reading",
     footer: "© 2026 Aura News",
     footerMade: "Made with love and a little ink"
   },
@@ -487,14 +413,6 @@ const I18N = {
     coverageList: "<b>বিশ্ব সংবাদ</b> · <b>রাজনীতি</b> · <b>ব্যবসা</b> · <b>প্রযুক্তি</b> · <b>সংস্কৃতি</b>",
     hello: "যোগাযোগ:",
     source: "সূত্র:",
-    sponsored: "স্পনসর্ড",
-    sponsorOffer: "আজকের বাছাই করা অফার",
-    opensTab: "নতুন ট্যাবে খুলবে →",
-    offerTag: "স্পনসর্ড",
-    offerTitle: "আপনার জন্য বাছাই করা একটি অফার",
-    offerText: "আজকের প্রস্তাবিত অফারটি একবার দেখুন। এটি নতুন ট্যাবে খুলবে — আপনার পড়া এখানেই থাকবে।",
-    offerCta: "আজকের অফার দেখুন →",
-    offerSkip: "দরকার নেই, পড়া চালিয়ে যাই",
     footer: "© ২০২৬ আউরা নিউজ",
     footerMade: "ভালোবাসা ও একটু কালিতে তৈরি"
   }
@@ -735,58 +653,6 @@ setTheme(savedTheme);
 themeBtn.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
-
-/* offer popup */
-const offerOverlay = document.getElementById("offerOverlay");
-const offerCta = document.getElementById("offerCta");
-
-function offerSeen(){
-  try { return sessionStorage.getItem("auranews-offer-seen"); } catch (e) { return null; }
-}
-function markOfferSeen(){
-  try { sessionStorage.setItem("auranews-offer-seen", "1"); } catch (e) {}
-}
-function offerIndex(){
-  let n = 0;
-  try { n = parseInt(sessionStorage.getItem("auranews-offer-count") || "0", 10) || 0; } catch (e) {}
-  return n;
-}
-function bumpOfferIndex(){
-  try { sessionStorage.setItem("auranews-offer-count", String(offerIndex() + 1)); } catch (e) {}
-}
-
-function openOffer(){
-  if (!offerOverlay) return;
-  offerCta.href = adLink(offerIndex());
-  offerOverlay.classList.add("open");
-  document.body.style.overflow = "hidden";
-  bumpOfferIndex();
-}
-function closeOffer(){
-  if (!offerOverlay) return;
-  offerOverlay.classList.remove("open");
-  document.body.style.overflow = "";
-  markOfferSeen();
-}
-
-if (offerOverlay){
-  document.getElementById("offerClose").addEventListener("click", closeOffer);
-  document.getElementById("offerSkip").addEventListener("click", closeOffer);
-  offerOverlay.addEventListener("click", e => { if (e.target === offerOverlay) closeOffer(); });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && offerOverlay.classList.contains("open")) closeOffer();
-  });
-  offerCta.addEventListener("click", markOfferSeen);
-  if (!offerSeen()){
-    setTimeout(openOffer, 9000);
-  }
-}
-
-/* rotate footer sponsored link */
-(function(){
-  const fs = document.getElementById("footSponsor");
-  if (fs) fs.href = adLink(Math.floor(Math.random() * adLinks.length));
-})();
 
 /* language switch */
 const langBtn = document.getElementById("langBtn");
