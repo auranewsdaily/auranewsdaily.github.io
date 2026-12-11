@@ -101,7 +101,7 @@
   .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
   .hero h1{
     font-family:var(--serif);
-    font-size:clamp(2.2rem,6.4vw,3.8rem);
+    font-size:clamp(2.4rem,7vw,4.2rem);
     line-height:1.18;margin:0 0 18px;font-weight:700;letter-spacing:-.02em;
   }
   .hero h1 span{color:var(--accent);font-style:italic;font-weight:600}
@@ -170,20 +170,10 @@
     margin:1.8em 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent);
     font-size:1.25rem;color:var(--muted);font-style:italic;line-height:1.7;
   }
-  .banner-slot{margin:30px auto 0;text-align:center}
-  .banner-ad{position:relative;overflow:hidden;margin:0 auto;max-width:468px}
-  .banner-ad iframe{display:block;margin:0 auto;border:0;max-width:100%}
   .news-layout{display:grid;gap:26px;align-items:start}
   .news-main{min-width:0}
-  .news-side{display:none}
-  .side-ad{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 10px;margin-bottom:20px}
-  .side-sponsor{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;text-decoration:none}
-  .side-sponsor .sponsor-note{margin:0 0 8px}
-  .side-sponsor strong{display:block;font-family:var(--serif);font-size:1.02rem;color:var(--text);line-height:1.4;margin-bottom:6px}
-  .side-sponsor span{font-size:.82rem;color:var(--muted)}
   @media (min-width:960px){
-    .news-layout{grid-template-columns:minmax(0,1fr) 190px}
-    .news-side{display:block;position:sticky;top:88px}
+    .news-layout{grid-template-columns:minmax(0,1fr)}
   }
   .post-ad{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
   .news-list{display:grid;gap:16px;margin:18px 0 8px}
@@ -191,7 +181,7 @@
   .news-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap}
   .news-kicker{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0}
   .news-time{color:var(--muted);font-size:.8rem;white-space:nowrap}
-  .news-card h3{font-family:var(--serif);font-size:1.18rem;line-height:1.4;margin:0 0 8px}
+  .news-card h3{font-family:var(--serif);font-size:1.32rem;line-height:1.35;margin:0 0 8px}
   .news-card h3 a{text-decoration:none}
   .news-card h3 a:hover{color:var(--accent)}
   .news-card p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.7}
@@ -237,14 +227,6 @@
   .news-ad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 12px;min-height:70px}
   .ad-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
   .ad{text-align:center;overflow:hidden}
-  .top-ads{padding:14px 0 2px}
-  .ad-leaderboard{display:none}
-  .ad-mobile{display:block}
-  @media (min-width:800px){
-    .ad-leaderboard{display:block}
-    .ad-mobile{display:none}
-  }
-
   @media (max-width:560px){
     .head-inner{padding:10px 0;gap:8px}
     .brand{font-size:0;gap:0}
@@ -280,36 +262,6 @@
     </nav>
   </div>
 </header>
-
-<!-- ===== ADSTERRA: HEADER — 728x90 desktop / 320x50 mobile ===== -->
-<div class="wrap top-ads">
-  <div class="ad ad-leaderboard">
-    <p class="ad-label" data-i18n="ad">Advertisement</p>
-    <script>
-      atOptions = {
-        'key' : 'efa5f76a820ff16cf6dc688b88ed4dbb',
-        'format' : 'iframe',
-        'height' : 90,
-        'width' : 728,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bicea.org/22/efa5f76a820ff16cf6dc688b88ed4dbb"></script>
-  </div>
-  <div class="ad ad-mobile">
-    <p class="ad-label" data-i18n="ad">Advertisement</p>
-    <script>
-      atOptions = {
-        'key' : '9cacda3f5ee9d0e593eadacb49ff004a',
-        'format' : 'iframe',
-        'height' : 50,
-        'width' : 320,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bicea.org/22/9cacda3f5ee9d0e593eadacb49ff004a"></script>
-  </div>
-</div>
 
 <main class="wrap" id="app"></main>
 
@@ -648,16 +600,6 @@ function applyLangToPage(){
     if (source) source.innerHTML = t("source") + ' <a href="' + n.url + '" target="_blank" rel="noopener noreferrer">' + n.source + "</a>";
   });
 
-  const sponsor = document.querySelector(".side-sponsor");
-  if (sponsor){
-    const note = sponsor.querySelector(".sponsor-note");
-    if (note) note.textContent = t("sponsored");
-    const strong = sponsor.querySelector("strong");
-    if (strong) strong.textContent = t("sponsorOffer");
-    const span = sponsor.querySelector("span");
-    if (span) span.textContent = t("opensTab");
-  }
-
   const about = document.querySelector(".about-inner");
   if (about){
     const h2 = about.querySelector("h2");
@@ -699,11 +641,6 @@ function homeHTML(){
     '<h1>' + t('h1a') + '<br><span>' + t('h1b') + '</span></h1>' +
     '<p class="lede">' + t('lede') + '</p>' +
   '</section>' +
-  /* ===== ADSTERRA: TOP BANNER — 468x60 ===== */
-  '<div class="banner-slot" aria-label="' + t('ad') + '">' +
-    '<p class="ad-label">' + t('ad') + '</p>' +
-    '<div class="banner-ad ad-mount" data-key="' + adUnits.banner.key + '" data-w="' + adUnits.banner.w + '" data-h="' + adUnits.banner.h + '"></div>' +
-  '</div>' +
   '<section class="posts" id="news">' +
     '<div class="section-head">' +
       '<div>' +
@@ -722,18 +659,6 @@ function homeHTML(){
           return card;
         }).join('') + '</div>' +
       '</div>' +
-      '<aside class="news-side" aria-label="' + t('sponsored') + '">' +
-        /* ===== ADSTERRA: SIDEBAR (desktop) — paste/change ad units here ===== */
-        '<div class="side-ad ad-mount" data-key="8f23269ca73392c04f64d99cc6c3bb8a" data-w="160" data-h="600">' +
-          '<p class="ad-label">' + t('ad') + '</p></div>' +
-        '<div class="side-ad ad-mount" data-key="7257ed6bacacc4f228f1d9f5e369816e" data-w="160" data-h="300">' +
-          '<p class="ad-label">' + t('ad') + '</p></div>' +
-        '<a class="side-sponsor" href="' + adLink(Math.floor(Math.random() * adLinks.length)) + '" target="_blank" rel="nofollow sponsored noopener">' +
-          '<p class="sponsor-note">' + t('sponsored') + '</p>' +
-          '<strong>' + t('sponsorOffer') + '</strong>' +
-          '<span>' + t('opensTab') + '</span>' +
-        '</a>' +
-      '</aside>' +
     '</div>' +
   '</section>' +
   '<section class="about" id="about">' +
