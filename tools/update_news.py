@@ -38,7 +38,7 @@ FIELDS = ("title", "title_bn", "region", "region_bn", "time",
 DHAKA = timezone(timedelta(hours=6))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; AuraNewsBot/1.0; +https://auranewsdaily.github.io/)"}
 
-MAX_ITEMS = 60        # keep the newest N items in total
+MAX_ITEMS = 80        # keep the newest N items in total
 MAX_NEW = 6           # per run (2 runs/day -> 12 fresh headlines a day)
 MAX_TRANSLATE = 18    # translation requests per run (cache keeps this cheap)
 MAX_AGE_HOURS = 30
@@ -50,7 +50,15 @@ FEEDS = [
     ("The Guardian", "https://www.theguardian.com/world/rss"),
     ("NPR", "https://feeds.npr.org/1004/rss.xml"),
     ("CNBC", "https://www.cnbc.com/id/100003114/device/rss/rss.html"),
+    # Bengali-language sources (content already in Bangla)
+    ("Prothom Alo", "https://prod-qt-images.s3.amazonaws.com/production/prothomalo-bangla/feed.xml"),
+    ("The Daily Star", "https://bangla.thedailystar.net/rss.xml"),
+    ("bdnews24", "https://bdnews24.com/?widgetName=rssfeed&widgetId=1150&getXmlFeed=true"),
+    ("BD24Live", "https://bd24live.com/feed"),
 ]
+
+# sources that already publish in Bangla — no MyMemory translation needed
+BANGA_SOURCES = {"Prothom Alo", "The Daily Star", "bdnews24", "BD24Live"}
 
 # topic -> Unsplash photo already used on the site (kept so images never break)
 IMAGES = {
@@ -163,6 +171,33 @@ def fetch(url, timeout=25):
         return r.read()
 
 
+def make_item(source, title, link, desc, when):
+    if not title or not link.startswith("http"):
+        return None
+    if when and (datetime.now(timezone.utc) - when) > timedelta(hours=MAX_AGE_HOURS):
+        return None
+
+    region = region_for(title, desc, source)
+    desc = re.sub(r"\s*(Read more|Continue reading)[^.]*\.?$", "", desc, flags=re.I)
+    if len(desc) > 300:
+        desc = desc[:297].rsplit(" ", 1)[0] + "…"
+
+    local = (when or datetime.now(timezone.utc)).astimezone(DHAKA)
+    return {
+        "title": title,
+        "title_bn": "",
+        "region": region,
+        "region_bn": REGION_BN.get(region, region),
+        "time": f"{local.day} {local.strftime('%b')} {local.year}",
+        "summary": desc or title,
+        "summary_bn": "",
+        "source": source,
+        "url": link,
+        "img": image_for(region, title),
+        "_ts": when.timestamp() if when else time.time(),
+    }
+
+
 def parse_feed(source, url):
     items = []
     try:
@@ -171,12 +206,40 @@ def parse_feed(source, url):
         print(f"  ! {source}: {exc}", file=sys.stderr)
         return items
 
+    def accept(it):
+        if it is not None:
+            items.append(it)
+
+    if "feed" in root.tag:  # Atom feed (e.g. Prothom Alo Bengali)
+        def atom_child(node, name):
+            for c in node:
+                if c.tag.split("}")[-1] == name:
+                    return c
+            return None
+
+        def atom_findtext(node, name):
+            c = atom_child(node, name)
+            return c.text if c is not None else None
+
+        for node in root.iter():
+            if node.tag.split("}")[-1] != "entry":
+                continue
+            title = clean(atom_findtext(node, "title"))
+            link_el = atom_child(node, "link")
+            link = (link_el.get("href") or "") if link_el is not None else ""
+            desc = clean(atom_findtext(node, "summary") or atom_findtext(node, "description"))
+            pub = atom_findtext(node, "published") or atom_findtext(node, "updated")
+            try:
+                when = datetime.fromisoformat(pub.replace("Z", "+00:00")) if pub else None
+            except Exception:
+                when = None
+            accept(make_item(source, title, link, desc, when))
+        return items
+
     for node in root.findall(".//item"):
         title = clean(node.findtext("title"))
         link = (node.findtext("link") or "").strip()
         desc = clean(node.findtext("description"))
-        if not title or not link.startswith("http"):
-            continue
         pub = node.findtext("pubDate")
         try:
             when = parsedate_to_datetime(pub) if pub else None
@@ -184,27 +247,7 @@ def parse_feed(source, url):
             when = None
         if when and when.tzinfo is None:
             when = when.replace(tzinfo=timezone.utc)
-        if when and (datetime.now(timezone.utc) - when) > timedelta(hours=MAX_AGE_HOURS):
-            continue
-
-        region = region_for(title, desc, source)
-        desc = re.sub(r"\s*(Read more|Continue reading)[^.]*\.?$", "", desc, flags=re.I)
-        if len(desc) > 300:
-            desc = desc[:297].rsplit(" ", 1)[0] + "…"
-        local = (when or datetime.now(timezone.utc)).astimezone(DHAKA)
-        items.append({
-            "title": title,
-            "title_bn": "",
-            "region": region,
-            "region_bn": REGION_BN.get(region, region),
-            "time": f"{local.day} {local.strftime('%b')} {local.year}",
-            "summary": desc or title,
-            "summary_bn": "",
-            "source": source,
-            "url": link,
-            "img": image_for(region, title),
-            "_ts": when.timestamp() if when else time.time(),
-        })
+        accept(make_item(source, title, link, desc, when))
     return items
 
 
@@ -326,7 +369,9 @@ def main():
         print(f"new headlines: {len(fresh)}")
         items = fresh + items
 
-    items.sort(key=lambda x: x.get("_ts", 0), reverse=True)
+    # Bangladeshi (Bangla) sources come first, then by recency
+    items.sort(key=lambda x: (0 if x.get("source") in BANGA_SOURCES else 1,
+                               -x.get("_ts", 0)))
     items = items[:MAX_ITEMS]
 
     cache = load_cache()
@@ -338,15 +383,21 @@ def main():
         if budget <= 0:
             break
         if not it.get("title_bn"):
-            it["title_bn"] = translate(it.get("title", ""), cache)
-            budget -= 1
-        if budget <= 0:
-            break
+            if it.get("source") in BANGA_SOURCES:
+                it["title_bn"] = it.get("title", "")
+            else:
+                it["title_bn"] = translate(it.get("title", ""), cache)
+                budget -= 1
+            if budget <= 0:
+                break
         if not it.get("summary_bn"):
-            it["summary_bn"] = translate(it.get("summary", ""), cache)
-            budget -= 1
-        if budget <= 0:
-            break
+            if it.get("source") in BANGA_SOURCES:
+                it["summary_bn"] = it.get("summary", "")
+            else:
+                it["summary_bn"] = translate(it.get("summary", ""), cache)
+                budget -= 1
+            if budget <= 0:
+                break
 
     translated = sum(1 for it in items if it.get("title_bn"))
     print(f"bengali titles: {translated}/{len(items)} · cache: {len(cache)}")
