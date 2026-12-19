@@ -36,6 +36,78 @@
   "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"
  },
  {
+  "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+  "title_bn": "ন্যাটোভুক্ত দেশের জলসীমায় তিনটি কার্গো জাহাজে হামলার জন্য রাশিয়াকে দোষারোপ করছে রোমানিয়া",
+  "region": "Europe",
+  "region_bn": "ইউরোপ",
+  "time": "19 Dec 2026",
+  "summary": "Concern has been growing across Europe over Russian moves against countries backing Ukraine.",
+  "summary_bn": "ইউক্রেনকে সমর্থনকারী দেশগুলির বিরুদ্ধে রাশিয়ার পদক্ষেপ নিয়ে ইউরোপ জুড়ে উদ্বেগ বাড়ছে।",
+  "source": "BBC News",
+  "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
+  "img": "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=900&h=506&fit=crop&auto=format&q=70"
+ },
+ {
+  "title": "Gas station explosion injures several and destroys cars in Nigeria",
+  "title_bn": "নাইজেরিয়ায় পেট্রোল পাম্পে বিস্ফোরণে বেশ কয়েকজন আহত এবং গাড়িগুলি ধ্বংস হয়ে গেছে",
+  "region": "Africa",
+  "region_bn": "আফ্রিকা",
+  "time": "19 Dec 2026",
+  "summary": "An explosion and fire started in NIPCO gas station in Lagos on Saturday, injuring three people and damaging vehicles.",
+  "summary_bn": "শনিবার লাগোসের NIPCO গ্যাস স্টেশনে একটি বিস্ফোরণ এবং আগুন লেগে তিন জন আহত হন এবং যানবাহনগুলি ক্ষতিগ্রস্ত হয়।",
+  "source": "Al Jazeera",
+  "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gas-station-explosion-injures-several-and-destroys-cars-in-nigeria?traffic_source=rss",
+  "img": "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?w=900&h=506&fit=crop&auto=format&q=70"
+ },
+ {
+  "title": "Gaza family mourns mother and daughter killed in Israeli strike",
+  "title_bn": "ইসরায়েলি হামলায় নিহত মা ও কন্যার জন্য শোকাহত গাজার একটি পরিবার",
+  "region": "Middle East",
+  "region_bn": "মধ্যপ্রাচ্য",
+  "time": "19 Dec 2026",
+  "summary": "A 15-year-old Palestinian girl and her mother were killed in an Israeli strike on their home in Gaza.",
+  "summary_bn": "গাজায় তাদের বাড়িতে ইসরায়েলি হামলায় 15 বছর বয়সী একজন ফিলিস্তিনি মেয়ে এবং তার মা নিহত হয়েছেন।",
+  "source": "Al Jazeera",
+  "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss",
+  "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"
+ },
+ {
+  "title": "Saudi-led strikes hit Sanaa as Houthis target Saudi power stations",
+  "title_bn": "সৌদি নেতৃত্বাধীন বিমান হামলায় সানায় আঘাত হেনেছে, হুথিরা সৌদি বিদ্যুৎ কেন্দ্রগুলিকে লক্ষ্যবস্তু করেছে",
+  "region": "Middle East",
+  "region_bn": "মধ্যপ্রাচ্য",
+  "time": "19 Dec 2026",
+  "summary": "Saudi-led airstrikes hit sites in Yemen’s capital, Sanaa, including gas facilities, according to Houthi media.",
+  "summary_bn": "সৌদি নেতৃত্বাধীন বিমান হামলায় ইয়েমেনের রাজধানী সানার গ্যাস স্থাপনা সহ বিভিন্ন স্থানে আঘাত হেনেছে বলে হুথি সংবাদমাধ্যম জানিয়েছে।",
+  "source": "Al Jazeera",
+  "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss",
+  "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"
+ },
+ {
+  "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
+  "title_bn": "‘এখন সবাই টার্গেট’: AI-সক্ষম হ্যাকগুলি সাইবারসিকিউরিটি সংস্থাগুলিকে ‘সর্বোচ্চ ঝুঁকিতে’ ফেলেছে",
+  "region": "World",
+  "region_bn": "বিশ্ব",
+  "time": "19 Dec 2026",
+  "summary": "Organisations face a ‘very rough year’ due to emergence of AI systems that can direct attacks, industry experts say A wave of AI-enabled hacking attacks is leaving cybersecurity firms “maxed out”, according to professionals, with one industry executive warning of a “very rough year” ahead for…",
+  "summary_bn": "শিল্প বিশেষজ্ঞরা বলছেন যে, আক্রমণ পরিচালনা করতে সক্ষম AI সিস্টেমের উত্থানের কারণে সংস্থাগুলি একটি ‘খুবই কঠিন বছরের’ সম্মুখীন হচ্ছে। পেশাদারদের মতে, AI-সক্ষম হ্যাকিং আক্রমণের একটি ঢেউ সাইবারসিকিউরিটি সংস্থাগুলিকে “সর্বোচ্চ চাপে” ফেলে দিচ্ছে, এবং একজন শিল্প নির্বাহী…-এর জন্য আসন্ন “খুবই কঠিন বছর” সম্পর্কে সতর্ক করছেন।",
+  "source": "The Guardian",
+  "url": "https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out",
+  "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70"
+ },
+ {
+  "title": "California church leader who called himself ‘New Age Moses’ faces 20-year sentence in $3.3m wire fraud case",
+  "title_bn": "ক্যালিফোর্নিয়ার চার্চের নেতা যিনি নিজেকে 'নিউ এজ মোজেস' বলে অভিহিত করেছিলেন তিনি ৩৩ লক্ষ ডলারের ওয়্যার ফ্রড মামলায় ২০ বছরের কারাদণ্ডের সম্মুখীন হচ্ছেন",
+  "region": "United States",
+  "region_bn": "যুক্তরাষ্ট্র",
+  "time": "19 Dec 2026",
+  "summary": "Matthew Louis Wirgler allegedly rented opulent home and bought multiple cars while parishioners lived in poverty Federal prosecutors charged a church leader who called himself “New Age Moses” in a $3.3m wire fraud case on Friday, alleging that he spent congregant and donor money on personal…",
+  "summary_bn": "ম্যাথু লুইস উইর্গলারের বিরুদ্ধে অভিযোগ রয়েছে যে তিনি বিলাসবহুল বাড়ি ভাড়া নিয়েছেন এবং একাধিক গাড়ি কিনেছেন, অথচ তাঁর চার্চের সদস্যরা দারিদ্র্যের মধ্যে বসবাস করছিলেন। শুক্রবার ফেডারেল প্রসিকিউটররা একজন চার্চের নেতার বিরুদ্ধে ৩.৩ মিলিয়ন ডলারের ওয়্যার ফ্রড মামলায় অভিযোগ দায়ের করেছেন, যিনি নিজেকে \"নিউ এজ মোজেস\" বলে পরিচয় দেন। অভিযোগ রয়েছে যে তিনি চার্চের সদস্য এবং দানকারীদের অর্থ ব্যক্তিগত…",
+  "source": "The Guardian",
+  "url": "https://www.theguardian.com/us-news/2026/dec/19/california-church-leader-wire-fraud-case",
+  "img": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&h=506&fit=crop&auto=format&q=70"
+ },
+ {
   "title": "‘I just want my son’: Families of Indian miners reject compensation offer",
   "title_bn": "‘আমি শুধু আমার ছেলেকে চাই’: ভারতীয় খনি শ্রমিকদের পরিবারগুলি ক্ষতিপূরণের প্রস্তাব প্রত্যাখ্যান করেছে",
   "region": "World",
@@ -886,77 +958,5 @@
   "source": "BBC News",
   "url": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo?at_medium=RSS&at_campaign=rss",
   "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70"
- },
- {
-  "title": "Palestine Weekly: Eisenkot takes office, but few changes on the ground",
-  "title_bn": "ফিলিস্তিন উইকলি: আইজেনকোট দায়িত্ব গ্রহণ করেছেন, কিন্তু বাস্তবে খুব কম পরিবর্তনই হয়েছে",
-  "region": "Middle East",
-  "region_bn": "মধ্যপ্রাচ্য",
-  "time": "15 Dec 2026",
-  "summary": "Israel's new government has promised a break from the Netanyahu regime, but killings in Gaza continue.",
-  "summary_bn": "ইসরায়েলের নতুন সরকার নেতানিয়াহু সরকারের থেকে আলাদা হওয়ার প্রতিশ্রুতি দিয়েছে, কিন্তু গাজায় হত্যাযজ্ঞ অব্যাহত রয়েছে।",
-  "source": "Al Jazeera",
-  "url": "https://www.aljazeera.com/news/2026/12/15/palestine-weekly-eisenkot-takes-office-but-few-changes-on-the-ground?traffic_source=rss",
-  "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"
- },
- {
-  "title": "Bondi anniversary latest updates: Minns says ‘we can’t go back to normal’; Marles vows to ‘rapidly’ deliver outcomes of antisemitism royal commission",
-  "title_bn": "বনডি বার্ষিকীর সর্বশেষ আপডেট: মিন্স বলেছেন ‘আমরা আর স্বাভাবিক অবস্থায় ফিরে যেতে পারব না’; মার্লস ‘দ্রুত’ অ্যান্টিসেমিটিজম রয়্যাল কমিশনের ফলাফল পেশ করার প্রতিশ্রুতি দিয়েছেন",
-  "region": "World",
-  "region_bn": "বিশ্ব",
-  "time": "14 Dec 2026",
-  "summary": "Events are being held in Sydney to commemorate the people who were killed in last year’s massacre. Follow updates Governor general says surf lifesavers showed ‘what courage looks like’ The governor general, Sam Mostyn , spoke to reporters earlier outside Bondi pavilion, while dressed in surf…",
-  "summary_bn": "গত বছরের গণহত্যার শিকার ব্যক্তিদের স্মরণে সিডনিতে বিভিন্ন অনুষ্ঠান আয়োজন করা হচ্ছে। আপডেটগুলি অনুসরণ করুন গভর্নর জেনারেল বলেছেন যে সার্ফ লাইফসেভাররা দেখিয়েছেন ‘সাহস দেখতে কেমন হয়’ গভর্নর জেনারেল, স্যাম মোস্টিন , সার্ফ পোশাক পরে এর আগে বন্ডির প্যাভিলিয়নের বাইরে সাংবাদিকদের সঙ্গে কথা বলেছেন…",
-  "source": "The Guardian",
-  "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb",
-  "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70"
- },
- {
-  "title": "Woolworths suffers $180m hit after cyber-attack as Australia Post stolen customer data offered for sale online",
-  "title_bn": "অস্ট্রেলিয়া পোস্টে গ্রাহকদের চুরি হওয়া ডেটা অনলাইনে বিক্রির জন্য অফার করার পর সাইবার-আক্রমণের ফলে Woolworths-এর ১৮০ মিলিয়ন ডলার ক্ষতি হয়",
-  "region": "Asia-Pacific",
-  "region_bn": "এশিয়া-প্যাসিফিক",
-  "time": "14 Dec 2026",
-  "summary": "Supermarket online shopping remains down after breach a week ago as Origin subsidiary 1Bill takes systems offline while investigating cybersecurity incident Get our breaking news email , free app or daily news podcast Woolworths has suffered an estimated $180m hit in less than a week after a…",
-  "summary_bn": "এক সপ্তাহ আগে সাইবার নিরাপত্তাজনিত ঘটনাটির তদন্তের জন্য Origin-এর সহযোগী সংস্থা 1Bill সিস্টেম অফলাইনে রাখার পর থেকে সুপারমার্কেটের অনলাইন কেনাকাটা এখনও কম রয়েছে। আমাদের ব্রেকিং নিউজ ইমেল , বিনামূল্যের অ্যাপ বা দৈনিক নিউজ পডকাস্ট পান। একটি…",
-  "source": "The Guardian",
-  "url": "https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses",
-  "img": "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&h=506&fit=crop&auto=format&q=70"
- },
- {
-  "title": "‘An insult’: traditional owners not told about plan to rename K’gari to ‘Fraser Island (K’gari)’",
-  "title_bn": "‘একটি অপমান’: ঐতিহ্যগত মালিকদের কে'গারি-র নাম বদলে 'ফ্র্যাজার আইল্যান্ড (কে'গারি)' করার পরিকল্পনা সম্পর্কে জানানো হয়নি",
-  "region": "World",
-  "region_bn": "বিশ্ব",
-  "time": "14 Dec 2026",
-  "summary": "Queensland government argues K’gari is ‘confusing’ and proposes renaming island just three years after it was given traditional name Get our breaking news email , free app or daily news podcast The traditional owners of world heritage listed K’gari say the state government did not consult them…",
-  "summary_bn": "কোয়েন্সল্যান্ড সরকার যুক্তি দিয়ে বলেছে যে কে'গারি নামটি 'বিভ্রান্তিকর' এবং দ্বীপটির নামকরণ করার মাত্র তিন বছর পরে এর নাম পরিবর্তন করার প্রস্তাব দিয়েছে আমাদের ব্রেকিং নিউজ ইমেল , বিনামূল্যের অ্যাপ বা দৈনিক নিউজ পডকাস্ট পান বিশ্ব ঐতিহ্য তালিকায় অন্তর্ভুক্ত কে'গারি দ্বীপের আদিম মালিকরা বলছেন যে রাজ্য সরকার তাদের সাথে পরামর্শ করেনি…",
-  "source": "The Guardian",
-  "url": "https://www.theguardian.com/australia-news/2026/dec/14/kgari-fraser-island-name-change-traditional-owners-queensland-tourism-ntwnfb",
-  "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70"
- },
- {
-  "title": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
-  "title_bn": "'সবকিছু শেষ করে দাও': ট্রাম্প বলেছেন যে মার্কিন যুক্তরাষ্ট্র ইরানের বিরুদ্ধে 'আক্রমণাত্মক' হতে পারে",
-  "region": "Business",
-  "region_bn": "ব্যবসা",
-  "time": "14 Dec 2026",
-  "summary": "Trump's remarks put the next phase of the war, now in its tenth month, at the center of a fight over the annual U.S. defense bill.",
-  "summary_bn": "ট্রাম্পের মন্তব্যটি মার্কিন যুক্তরাষ্ট্রের বার্ষিক প্রতিরক্ষা বিল নিয়ে লড়াইয়ের কেন্দ্রে এখন দশম মাসে চলা যুদ্ধের পরবর্তী পর্যায়কে নিয়ে এসেছে।",
-  "source": "CNBC",
-  "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
-  "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&h=506&fit=crop&auto=format&q=70"
- },
- {
-  "title": "Woman, 32, allegedly linked to Islamic State granted bail in Sydney",
-  "title_bn": "ইসলামিক স্টেটের সঙ্গে যুক্ত বলে অভিযোগ করা ৩২ বছর বয়সী এক মহিলাকে সিডনিতে জামিন দেওয়া হয়েছে",
-  "region": "Middle East",
-  "region_bn": "মধ্যপ্রাচ্য",
-  "time": "14 Dec 2026",
-  "summary": "Court hears Janai Samarra Safar, arrested in May after returning to Australia from Syria, had ‘long rejected’ extremism and violence A woman who allegedly married two fighters linked to Islamic State has been released on bail after a court heard she had “long rejected” extremism and violence.…",
-  "summary_bn": "আদালত জানতে পারে যে সিরিয়া থেকে অস্ট্রেলিয়ায় ফেরার পর মে মাসে গ্রেপ্তার হওয়া জানাই সামারা সাফার 'দীর্ঘদিন ধরে' চরমপন্থা ও সহিংসতা প্রত্যাখ্যান করে এসেছেন। একজন মহিলা, যিনি ইসলামি রাষ্ট্রের সাথে যুক্ত দুই যোদ্ধাকে বিয়ে করেছিলেন বলে অভিযোগ রয়েছে, তাঁকে জামিনে মুক্তি দেওয়া হয়েছে, কারণ আদালত জানতে পেরেছে যে তিনি 'দীর্ঘদিন ধরে' চরমপন্থা ও সহিংসতা প্রত্যাখ্যান করে এসেছেন।…",
-  "source": "The Guardian",
-  "url": "https://www.theguardian.com/australia-news/2026/dec/14/janai-samarra-safar-granted-bail-australia-alleged-isis-links-syria-ntwnfb",
-  "img": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=506&fit=crop&auto=format&q=70"
  }
 ]
